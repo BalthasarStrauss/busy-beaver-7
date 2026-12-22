@@ -1,15 +1,15 @@
 === BB(7) Formal Coq 8.20.1 Build Report ===
-Updated: 2026-12-22T15:28:12Z
+Updated: 2026-12-22T16:37:05Z
 Base files: FAR7_Base.v, CTL7_Base.v, BR7_Base.v (ccz181078/busycoq PR #126)
-FAR7 shards: 151 (FAR7_000.v .. FAR7_155.v) | lemmas: 14946
+FAR7 shards: 152 (FAR7_000.v .. FAR7_156.v) | lemmas: 15046
 CTL7 shards: 0 | lemmas: 0
 BR7  shards: 0 | lemmas: 0
-Total proven ~halts lemmas: 14946
+Total proven ~halts lemmas: 15046
 Dropped lemmas (exceeded Coq budget): 63
 Admitted count across all coq/*.v: 0
-Incremental coqc wall time added (8 workers): 1366.8s
-Incremental coqchk -norec wall time added (8 workers): 12261.1s
-coqchk -norec passed: 151 / 151
+Incremental coqc wall time added (8 workers): 1394.1s
+Incremental coqchk -norec wall time added (8 workers): 13280.8s
+coqchk -norec passed: 152 / 152
 coqchk -norec failed: 0
 
 === Print Assumptions FAR7_000.nonhalt_000_00 (sample) ===
