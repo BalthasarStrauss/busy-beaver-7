@@ -88,7 +88,7 @@ if [[ "$SAMPLE" -eq 1 ]]; then
     [[ -f FAR7_000.v ]] && shards+=(FAR7_000.v)
     [[ -f FAR7_079.v ]] && shards+=(FAR7_079.v)
 else
-    shards=(FAR7_[0-9][0-9][0-9]*.v CTL7_[0-9][0-9][0-9]*.v BR7_[0-9][0-9][0-9]*.v)
+    shards=(FAR7_[0-9][0-9][0-9]*.v CTL7_[0-9][0-9][0-9]*.v BR7_[0-9][0-9][0-9]*.v Extra_FAR7_*.v Extra_CTL7_*.v)
 fi
 echo "[verify_coq] Compiling ${#shards[@]} shard(s) with coqc (jobs=$JOBS)..."
 
