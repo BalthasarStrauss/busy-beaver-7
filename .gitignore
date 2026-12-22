@@ -1,0 +1,5 @@
+verify_all_far
+__pycache__/
+*.pyc
+*.tmp
+bb7_nonhalt_far_coq_failed.txt

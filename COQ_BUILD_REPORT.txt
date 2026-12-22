@@ -1,0 +1,35 @@
+=== BB(7) Formal Coq 8.20.1 Build Report ===
+Updated: 2026-12-22T11:29:07Z
+Base file: FAR7_Base.v (built on ccz181078/busycoq PR #126 BB72 + CTL.FAR)
+Shards compiled: 91 (FAR7_000.v .. FAR7_090.v)
+Total proven ~halts lemmas: 9009
+Dropped lemmas (exceeded Coq budget): 0
+Admitted count across all coq/*.v: 0
+Incremental coqc wall time added (8 workers): 145.6s
+Incremental coqchk -norec wall time added (8 workers): 921.3s
+coqchk -norec passed: 91 / 91
+coqchk -norec failed: 0
+
+=== Print Assumptions FAR7_000.nonhalt_000_00 (sample) ===
+  (if PrimInt63.leb size PArray.max_length then size else PArray.max_length)
+PArray.length : forall A : Type, PArray.array A -> PrimInt63.int
+PrimInt63.leb : PrimInt63.int -> PrimInt63.int -> bool
+PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.int : Set
+PArray.get_set_same :
+  forall (A : Type) (t : PArray.array A) (i : PrimInt63.int) (a : A),
+  PrimInt63.ltb i (PArray.length t) = true ->
+  PArray.get (PArray.set t i a) i = a
+PArray.get_set_other :
+  forall (A : Type) (t : PArray.array A) (i j : PrimInt63.int) (a : A),
+  i <> j -> PArray.get (PArray.set t i a) j = PArray.get t j
+PArray.get_make :
+  forall (A : Type) (a : A) (size i : PrimInt63.int),
+  PArray.get (PArray.make size a) i = a
+PArray.get : forall A : Type, PArray.array A -> PrimInt63.int -> A
+Uint63.eqb_refl : forall x : PrimInt63.int, PrimInt63.eqb x x = true
+Uint63.eqb_correct :
+  forall i j : PrimInt63.int, PrimInt63.eqb i j = true -> i = j
+PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+PArray.array : Type -> Type
+PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
