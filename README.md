@@ -6,7 +6,7 @@ Baseline: `mhyuga` (`visvirial/busy-beaver-7`) `2026-12-22` open holdouts — **
 | :--- | ---: | :--- |
 | `coq/` (`FAR7_Base.v`, `FAR7_000.v .. FAR7_157.v`) | `15,144` | Formal Coq `8.20.1` (`153/153` `coqchk -norec`, `0` `Admitted`) |
 | `bb7_children_offshoot_nonhalt.txt`, `coq/Extra_*.v` (`CTL7_Base.v`) | `457` | Formal Coq `8.20.1` (`6/6` `coqchk -norec`, `0` `Admitted`; `380` `halt_accel` + `69` `gpulin34` children + `8` offshoot) |
-| `bb7_nonhalt_far_all_certs.jsonl.gz`, `bb7_nonhalt_far_all.txt` | `17,026` | `verify_all_far.cpp` (`15,144` Coq-proven, `119` `W=0` queued, `1,763` `W>0` verifier-only / not in Coq) |
+| `bb7_nonhalt_far_all_certs.jsonl.gz`, `bb7_nonhalt_far_all.txt` | `17,033` | `verify_all_far.cpp` (`15,144` Coq-proven, `123` `W=0` queued, `1,766` `W>0` verifier-only / not in Coq) |
 | `bb7_embedded_bb6_nonhalt.txt` | `4,247` | BB(6) `_------` carry-over (all `4,247` open in `8,870,546`; separate from new BB(7) proofs) |
 | `bb7_cpu_hits_audited.csv` | `1` | Macro/floating-point cross-check only (`bw=2,4,6`, `~7.268e31` steps, not in `halt_accel`; NOT a formal Coq proof) |
 
