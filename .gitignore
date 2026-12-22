@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 *.tmp
 bb7_nonhalt_far_coq_failed.txt
+.busycoq_build/

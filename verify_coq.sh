@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+# Reproducible one-command Coq 8.20.1 + coqchk -norec verification for BB(7) proofs.
+# Usage:
+#   ./verify_coq.sh              # Full check of all coq/*.v shards
+#   ./verify_coq.sh --sample     # Fast smoke check (FAR7_000.v + FAR7_079.v)
+#   ./verify_coq.sh --jobs 8 --workdir .busycoq_build
+set -euo pipefail
+
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BUSYCOQ_URL="https://github.com/ccz181078/busycoq.git"
+BUSYCOQ_COMMIT="2e0977966d89c5434b93f982351697a19179f8bb"
+PR126_COMMIT="5f6d82967417098d2020c8e5cc1f6f33a53a9add"
+
+JOBS=8
+WORKDIR="$REPO_DIR/.busycoq_build"
+SAMPLE=0
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --jobs) JOBS="$2"; shift 2 ;;
+        --workdir) WORKDIR="$2"; shift 2 ;;
+        --sample) SAMPLE=1; shift ;;
+        -h|--help)
+            echo "Usage: $0 [--sample] [--jobs N] [--workdir DIR]"
+            exit 0 ;;
+        *) echo "Unknown option: $1" >&2; exit 1 ;;
+    esac
+done
+
+command -v coqc >/dev/null 2>&1 || { echo "ERROR: coqc not found in PATH (requires Coq 8.20.x)." >&2; exit 1; }
+command -v coqchk >/dev/null 2>&1 || { echo "ERROR: coqchk not found in PATH." >&2; exit 1; }
+command -v git >/dev/null 2>&1 || { echo "ERROR: git not found in PATH." >&2; exit 1; }
+
+echo "[verify_coq] $(coqc --version | head -n 1)"
+
+# 1. Check 0 Admitted across all proof files
+admitted_cnt=$(grep -h 'Admitted' "$REPO_DIR"/coq/*.v 2>/dev/null | wc -l || true)
+if [[ "$admitted_cnt" -ne 0 ]]; then
+    echo "ERROR: Found $admitted_cnt Admitted occurrence(s) in coq/*.v!" >&2
+    exit 1
+fi
+echo "[verify_coq] Admitted check: 0 across all coq/*.v"
+
+# 2. Checkout pinned ccz181078/busycoq + PR #126 (BB72, Individual72, CTL72, TC72)
+mkdir -p "$(dirname "$WORKDIR")"
+if [[ ! -d "$WORKDIR/.git" ]]; then
+    echo "[verify_coq] Cloning $BUSYCOQ_URL into $WORKDIR..."
+    git clone --no-checkout --filter=blob:none "$BUSYCOQ_URL" "$WORKDIR"
+fi
+
+cd "$WORKDIR"
+if [[ "$(git rev-parse HEAD 2>/dev/null || true)" != "$BUSYCOQ_COMMIT" ]]; then
+    git fetch --depth 1 origin "$BUSYCOQ_COMMIT"
+    git checkout --force "$BUSYCOQ_COMMIT"
+fi
+
+echo "[verify_coq] Fetching pinned PR #126 ($PR126_COMMIT)..."
+git fetch --depth 1 origin pull/126/head
+got_pr126="$(git rev-parse FETCH_HEAD)"
+if [[ "$got_pr126" != "$PR126_COMMIT" ]]; then
+    echo "[verify_coq] Fetching exact PR #126 commit $PR126_COMMIT (HEAD moved to $got_pr126)..."
+    git fetch --depth 1 origin "$PR126_COMMIT"
+    git checkout "$PR126_COMMIT" -- verify/BB72.v verify/Individual72.v verify/TC72.v verify/CTL72.v
+else
+    git checkout FETCH_HEAD -- verify/BB72.v verify/Individual72.v verify/TC72.v verify/CTL72.v
+fi
+
+# 3. Build minimal BusyCoq prerequisites (no need to compile all BB(6) holdout files)
+cd "$WORKDIR/verify"
+COQ_FLAGS="$(cat _CoqProject)"
+echo "[verify_coq] Building BusyCoq core prerequisites (jobs=$JOBS)..."
+make Makefile.coq >/dev/null
+make -f Makefile.coq -j"$JOBS" Individual.vo CTL.vo BackwardsReasoning.vo >/dev/null
+coqc $COQ_FLAGS BB72.v
+coqc $COQ_FLAGS Individual72.v
+coqc $COQ_FLAGS CTL72.v
+
+# 4. Copy repo coq/*.v and compile base files
+cp "$REPO_DIR"/coq/*.v "$WORKDIR/verify/"
+coqc $COQ_FLAGS FAR7_Base.v
+[[ -f CTL7_Base.v ]] && coqc $COQ_FLAGS CTL7_Base.v
+[[ -f BR7_Base.v ]] && coqc $COQ_FLAGS BR7_Base.v
+
+# 5. Select target shards
+shopt -s nullglob
+if [[ "$SAMPLE" -eq 1 ]]; then
+    shards=()
+    [[ -f FAR7_000.v ]] && shards+=(FAR7_000.v)
+    [[ -f FAR7_079.v ]] && shards+=(FAR7_079.v)
+else
+    shards=(FAR7_[0-9][0-9][0-9]*.v CTL7_[0-9][0-9][0-9]*.v BR7_[0-9][0-9][0-9]*.v)
+fi
+echo "[verify_coq] Compiling ${#shards[@]} shard(s) with coqc (jobs=$JOBS)..."
+
+compile_one() {
+    local f="$1"
+    coqc $COQ_FLAGS "$f" >/dev/null 2>&1 || { echo "COQC_FAIL $f" >&2; exit 1; }
+}
+export -f compile_one
+export COQ_FLAGS
+printf '%s\n' "${shards[@]}" | xargs -P "$JOBS" -I {} bash -c 'compile_one "$@"' _ {}
+
+# 6. Kernel verification via coqchk -norec (required because coqc uses native_cast_no_check!)
+echo "[verify_coq] Running kernel verification (coqchk -norec) on ${#shards[@]} shard(s)..."
+check_one() {
+    local f="$1"
+    coqchk -R . BusyCoq -Q ./BigInt BigInt -norec "BusyCoq.${f%.v}" >/dev/null 2>&1 || { echo "COQCHK_FAIL $f" >&2; exit 1; }
+}
+export -f check_one
+printf '%s\n' "${shards[@]}" | xargs -P "$JOBS" -I {} bash -c 'check_one "$@"' _ {}
+
+# 7. Axiom audit on sample lemma
+cat > _chk_assump.v <<'EOF'
+From BusyCoq Require Import FAR7_000.
+Print Assumptions FAR7_000.nonhalt_000_00.
+EOF
+echo "[verify_coq] Print Assumptions FAR7_000.nonhalt_000_00:"
+coqc $COQ_FLAGS _chk_assump.v 2>&1 | grep -vE '^(Warning:|While loading|\[|previously bound|ahead of time)' || true
+rm -f _chk_assump.*
+
+total_lemmas=$(grep -hE '^Lemma (nonhalt|ctl|br)_' "${shards[@]}" | wc -l)
+echo "[verify_coq] SUCCESS: ${#shards[@]}/${#shards[@]} shard(s) ($total_lemmas lemmas) passed coqc + coqchk -norec (0 Admitted)."
