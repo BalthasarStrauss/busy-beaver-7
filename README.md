@@ -4,16 +4,16 @@ Baseline: `mhyuga` (`visvirial/busy-beaver-7`) `2026-12-22` open holdouts — **
 
 | Files | Count | Status |
 | :--- | ---: | :--- |
-| `coq/` (`FAR7_Base.v`, `FAR7_000.v .. FAR7_169.v`) | `16,329` | Formal Coq `8.20.1` (`165/165` `coqchk -norec`, `0` `Admitted`) |
+| `coq/` (`FAR7_Base.v`, `FAR7_000.v .. FAR7_170.v`) | `16,429` | Formal Coq `8.20.1` (`166/166` `coqchk -norec`, `0` `Admitted`) |
 | `bb7_children_offshoot_nonhalt.txt`, `coq/Extra_*.v` (`CTL7_Base.v`) | `457` | Formal Coq `8.20.1` (`6/6` `coqchk -norec`, `0` `Admitted`; `380` `halt_accel` + `69` `gpulin34` children + `8` offshoot) |
-| `bb7_nonhalt_far_all_certs.jsonl.gz`, `bb7_nonhalt_far_all.txt` | `18,562` | `verify_all_far.cpp` (`16,329` Coq-proven, `178` `W=0` queued, `2,055` `W>0` verifier-only / not in Coq) |
+| `bb7_nonhalt_far_all_certs.jsonl.gz`, `bb7_nonhalt_far_all.txt` | `18,564` | `verify_all_far.cpp` (`16,429` Coq-proven, `80` `W=0` queued, `2,055` `W>0` verifier-only / not in Coq) |
 | `bb7_embedded_bb6_nonhalt.txt` | `4,247` | BB(6) `_------` carry-over (all `4,247` open in `8,870,546`; separate from new BB(7) proofs) |
 | `bb7_cpu_hits_audited.csv` | `1` | Macro/floating-point cross-check only (`bw=2,4,6`, `~7.268e31` steps, not in `halt_accel`; NOT a formal Coq proof) |
 
 ## Verification Notes
 
 - **Kernel verification:** `coq/FAR7_*.v` and `coq/Extra_*.v` use `native_cast_no_check` (unchecked by `coqc`); actual kernel verification is performed by `coqchk -norec`, which `./verify_coq.sh` runs automatically on every shard (against pinned `ccz181078/busycoq` `2e097796` + PR `#126` `5f6d8296`).
-- **Scope:** Only `coq/` (`16,329` main + `457` children/offshoot = **`16,786`** total, reducing `8,878,722` open machines to **`8,861,936`**) is formally machine-checked in Coq (`W=0` `CTL.FAR` / `CTL72.MITMDFA`). Warmup certificates (`W>0`) are checked only by standalone C++17 `verify_all_far.cpp` and are **not** formal Coq proofs.
+- **Scope:** Only `coq/` (`16,429` main + `457` children/offshoot = **`16,886`** total, reducing `8,878,722` open machines to **`8,861,836`**) is formally machine-checked in Coq (`W=0` `CTL.FAR` / `CTL72.MITMDFA`). Warmup certificates (`W>0`) are checked only by standalone C++17 `verify_all_far.cpp` and are **not** formal Coq proofs.
 
 ## Verify
 
