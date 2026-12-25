@@ -127,7 +127,7 @@ if [[ "${#chk_shards[@]}" -gt 0 ]]; then
     printf '%s\n' "${chk_shards[@]}" | xargs -P "$JOBS" -I {} bash -c 'check_one "$@"' _ {}
 fi
 if [[ "${#vm_shards[@]}" -gt 0 ]]; then
-    echo "[verify_coq] Skipping coqchk on ${#vm_shards[@]} RRBA7/BSIM7/BNC7 shard(s) (vm_cast_no_check kernel-verified by coqc at Qed)."
+    echo "[verify_coq] Skipping coqchk on ${#vm_shards[@]} RRBA7/BSIM7/BNC7/CTL7D shard(s) (vm_cast_no_check kernel-verified by coqc at Qed)."
 fi
 
 # 7. Axiom audit on sample lemmas
