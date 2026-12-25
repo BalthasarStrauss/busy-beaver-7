@@ -1,19 +1,19 @@
 === BB(7) Formal Coq 8.20.1 Build Report ===
-Updated: 2026-12-25T22:42:04Z
+Updated: 2026-12-25T23:41:32Z
 Base files: CTL7_Base.v, CTL7_Decider_Base.v, FAR7_Base.v, RRBA7_Base.v, BlockSim72.v (ccz181078/busycoq PR #126)
 FAR7   shards: 190 (FAR7_000.v .. FAR7_194.v) | lemmas: 17603
-RRBA7  shards: 1660 | lemmas: 11665
-BSIM7  shards: 1261 | lemmas: 3069 (halt=3029, nonhalt=40)
-CTL7D  shards: 176 | lemmas: 4133
+RRBA7  shards: 1723 | lemmas: 11752
+BSIM7  shards: 1470 | lemmas: 3278 (halt=3238, nonhalt=40)
+CTL7D  shards: 1097 | lemmas: 27155
 Extra  shards: 6 | lemmas: 457
-Total proven lemmas (main): 36468
-Total proven lemmas (incl. Extra): 36925
-Dropped lemmas (exceeded Coq budget): 197
+Total proven lemmas (main): 59786
+Total proven lemmas (incl. Extra): 60243
+Dropped lemmas (exceeded Coq budget): 200
 Admitted count across all coq/*.v: 0
-Incremental coqc wall time added (14 workers): 582782.2s
+Incremental coqc wall time added (14 workers): 630953.2s
 Incremental coqchk -norec wall time added (14 workers): 50785.9s
 coqchk -norec passed: 190 / 190
-RRBA7/BSIM7/BNC7/CTL7D vm_cast_no_check verified by coqc: 3097 / 3097
+RRBA7/BSIM7/BNC7/CTL7D vm_cast_no_check verified by coqc: 4290 / 4290
 coqchk -norec failed: 0
 
 === Print Assumptions FAR7_000.nonhalt_000_00 (sample) ===

@@ -4,10 +4,10 @@ Baseline: `mhyuga` (`visvirial/busy-beaver-7`, `2026-12-22`; `0` overlap with `h
 
 | Files | Count | Status |
 | :--- | ---: | :--- |
-| `coq/` (`FAR7_000.v .. FAR7_194.v`, `RRBA7_000.v .. RRBA7_2228.v`, `BSIM7_000.v .. BSIM7_1277.v`, `CTL7D_000.v .. CTL7D_175.v`) | `36,468` | Coq `8.20.1`, `0` `Admitted` (`FAR7`: `17,603` (`190` `coqchk -norec`); `RRBA7`: `11,665` (`1660` `vm_cast_no_check`); `BSIM7`: `3,069` (`3,029` halt, `40` non-halt; `1261` axiom-free `vm_cast_no_check`); `CTL7D`: `4,133` (`176` `vm_cast_no_check`); 2 proven by >1 family) |
+| `coq/` (`FAR7_000.v .. FAR7_194.v`, `RRBA7_000.v .. RRBA7_2308.v`, `BSIM7_000.v .. BSIM7_1486.v`, `CTL7D_000.v .. CTL7D_1104.v`) | `59,786` | Coq `8.20.1`, `0` `Admitted` (`FAR7`: `17,603` (`190` `coqchk -norec`); `RRBA7`: `11,752` (`1723` `vm_cast_no_check`); `BSIM7`: `3,278` (`3,238` halt, `40` non-halt; `1470` axiom-free `vm_cast_no_check`); `CTL7D`: `27,155` (`1097` `vm_cast_no_check`); 2 proven by >1 family) |
 | `coq/Extra_*.v`, `bb7_children_offshoot_nonhalt.txt` | `457` | Coq `8.20.1`: `6/6` `coqchk -norec`, `0` `Admitted` (`380` `halt_accel` + `69` `gpulin34` children + `8` offshoot) |
 
-Total: **`36,925`** formally verified Coq proofs. Lists: `bb7_coq_nonhalt.txt` (`33,439`), `bb7_coq_halt.txt` (`3,029`), and `bb7_children_offshoot_nonhalt.txt` (`457`).
+Total: **`60,243`** formally verified Coq proofs. Lists: `bb7_coq_nonhalt.txt` (`56,548`), `bb7_coq_halt.txt` (`3,238`), and `bb7_children_offshoot_nonhalt.txt` (`457`).
 
 Only formal Coq `8.20.1` proofs (`0` `Admitted`) are published here (`ccz181078/busycoq` `2e097796` + PR `#126` `5f6d8296`).
 
