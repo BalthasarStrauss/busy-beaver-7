@@ -1,19 +1,19 @@
 === BB(7) Formal Coq 8.20.1 Build Report ===
-Updated: 2026-12-25T12:41:39Z
+Updated: 2026-12-25T12:59:28Z
 Base files: FAR7_Base.v, CTL7_Base.v, BR7_Base.v, RRBA7_Base.v, BlockSim72.v, CTL7_Decider_Base.v, FAR7_Block2_Base.v (ccz181078/busycoq PR #126)
-FAR7   shards: 186 (FAR7_000.v .. FAR7_191.v) | lemmas: 17533
+FAR7   shards: 187 (FAR7_000.v .. FAR7_191.v) | lemmas: 17558
 FAR7B2 shards: 0 | lemmas: 0
 RRBA7  shards: 342 | lemmas: 3303
 BSIM7  shards: 0 | lemmas: 0
 CTL7D  shards: 0 | lemmas: 0
 CTL7   shards: 0 | lemmas: 0
 BR7    shards: 0 | lemmas: 0
-Total proven lemmas: 20836
+Total proven lemmas: 20861
 Dropped lemmas (exceeded Coq budget): 197
 Admitted count across all coq/*.v: 0
 Incremental coqc wall time added (30 workers): 7619.2s
 Incremental coqchk -norec wall time added (30 workers): 42322.0s
-coqchk -norec passed: 186 / 186
+coqchk -norec passed: 187 / 187
 RRBA7/BSIM7 vm_cast_no_check verified by coqc: 342 / 342
 coqchk -norec failed: 0
 
