@@ -1,19 +1,19 @@
 === BB(7) Formal Coq 8.20.1 Build Report ===
-Updated: 2026-12-25T09:12:47Z
+Updated: 2026-12-25T09:23:01Z
 Base files: FAR7_Base.v, CTL7_Base.v, BR7_Base.v, RRBA7_Base.v, CTL7_Decider_Base.v, FAR7_Block2_Base.v (ccz181078/busycoq PR #126)
 FAR7   shards: 185 (FAR7_000.v .. FAR7_189.v) | lemmas: 17508
 FAR7B2 shards: 0 | lemmas: 0
-RRBA7  shards: 5 | lemmas: 23
+RRBA7  shards: 9 | lemmas: 43
 CTL7D  shards: 0 | lemmas: 0
 CTL7   shards: 0 | lemmas: 0
 BR7    shards: 0 | lemmas: 0
-Total proven ~halts lemmas: 17531
+Total proven ~halts lemmas: 17551
 Dropped lemmas (exceeded Coq budget): 197
 Admitted count across all coq/*.v: 0
-Incremental coqc wall time added (12 workers): 3770.5s
+Incremental coqc wall time added (12 workers): 4313.6s
 Incremental coqchk -norec wall time added (12 workers): 42322.0s
 coqchk -norec passed: 185 / 185
-RRBA7 vm_cast_no_check verified by coqc: 5 / 5
+RRBA7 vm_cast_no_check verified by coqc: 9 / 9
 coqchk -norec failed: 0
 
 === Print Assumptions FAR7_000.nonhalt_000_00 (sample) ===
@@ -39,3 +39,11 @@ Uint63.eqb_correct :
 PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
 PArray.array : Type -> Type
 PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+
+Warning: /mnt/Nvme-Man/busy_beaver/bb7/coq_env/busycoq-BB6/verify/BigInt was
+previously bound to BusyCoq.BigInt; it is remapped to BigInt
+[overriding-logical-loadpath,filesystem,default]
+While loading initial state:
+Warning: The native-compiler option is deprecated. To compile native files
+ahead of time, use the coqnative binary instead.
+[deprecated-native-compiler-option,deprecated-since-8.14,deprecated,default]
