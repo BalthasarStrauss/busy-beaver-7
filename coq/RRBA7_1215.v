@@ -1,0 +1,6 @@
+(* RRBA7_1215.v — 1 machine-checked BB(7) RRBA proofs (shard 1215) *)
+From BusyCoq Require Import RRBA7_Base.
+
+(* RRBA RL mir=False *)
+Lemma rrba_1215_00 : ~halts (TM_from_str "1RB1RG_0RC0LD_0LD1RF_0LE0LF_1RC1LC_1LE0RA_0LF---") c0.
+Proof. apply (rrba72_loop1_correct _ (8%nat, 16%nat) 1%nat 0%nat 2000%N). vm_cast_no_check (eq_refl true). Qed.
