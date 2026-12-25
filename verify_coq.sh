@@ -129,7 +129,7 @@ if [[ "${#vm_shards[@]}" -gt 0 ]]; then
     echo "[verify_coq] Skipping coqchk on ${#vm_shards[@]} RRBA7/BSIM7 shard(s) (vm_cast_no_check kernel-verified by coqc at Qed)."
 fi
 
-# 7. Axiom audit on sample lemma
+# 7. Axiom audit on sample lemmas
 cat > _chk_assump.v <<'EOF'
 From BusyCoq Require Import FAR7_000.
 Print Assumptions FAR7_000.nonhalt_000_00.
@@ -137,6 +137,17 @@ EOF
 echo "[verify_coq] Print Assumptions FAR7_000.nonhalt_000_00:"
 coqc $COQ_FLAGS _chk_assump.v 2>&1 | grep -vE '^(Warning:|While loading|\[|previously bound|ahead of time)' || true
 rm -f _chk_assump.*
+
+if [[ -f BlockSim72.v ]]; then
+    cat > _chk_assump_bsim.v <<'EOF'
+From BusyCoq Require Import BlockSim72.
+Print Assumptions BlockSim72.accel_halts.
+Print Assumptions BlockSim72.accel_nonhalts.
+EOF
+    echo "[verify_coq] Print Assumptions BlockSim72.accel_halts / accel_nonhalts:"
+    coqc $COQ_FLAGS _chk_assump_bsim.v 2>&1 | grep -vE '^(Warning:|While loading|\[|previously bound|ahead of time)' || true
+    rm -f _chk_assump_bsim.*
+fi
 
 total_lemmas=$(grep -hE '^Lemma (nonhalt|ctl|ctld|rrba|farb2|br|bsim)_' "${shards[@]}" | wc -l)
 echo "[verify_coq] SUCCESS: ${#shards[@]}/${#shards[@]} shard(s) ($total_lemmas lemmas) verified (${#chk_shards[@]} coqchk -norec, ${#vm_shards[@]} coqc vm_cast_no_check, 0 Admitted)."

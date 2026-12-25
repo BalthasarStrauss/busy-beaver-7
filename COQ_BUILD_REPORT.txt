@@ -1,20 +1,16 @@
 === BB(7) Formal Coq 8.20.1 Build Report ===
-Updated: 2026-12-25T13:19:59Z
-Base files: FAR7_Base.v, CTL7_Base.v, BR7_Base.v, RRBA7_Base.v, BlockSim72.v, CTL7_Decider_Base.v, FAR7_Block2_Base.v (ccz181078/busycoq PR #126)
+Updated: 2026-12-25T13:25:38Z
+Base files: CTL7_Base.v, FAR7_Base.v, RRBA7_Base.v, BlockSim72.v (ccz181078/busycoq PR #126)
 FAR7   shards: 187 (FAR7_000.v .. FAR7_191.v) | lemmas: 17558
-FAR7B2 shards: 0 | lemmas: 0
 RRBA7  shards: 342 | lemmas: 3303
-BSIM7  shards: 87 | lemmas: 261
-CTL7D  shards: 0 | lemmas: 0
-CTL7   shards: 0 | lemmas: 0
-BR7    shards: 0 | lemmas: 0
-Total proven lemmas: 21122
+BSIM7  shards: 100 | lemmas: 297
+Extra  shards: 6 | lemmas: 457
+Total proven lemmas (main): 21158
+Total proven lemmas (incl. Extra): 21615
 Dropped lemmas (exceeded Coq budget): 197
 Admitted count across all coq/*.v: 0
-Incremental coqc wall time added (30 workers): 7634.9s
-Incremental coqchk -norec wall time added (30 workers): 44321.0s
 coqchk -norec passed: 187 / 187
-RRBA7/BSIM7 vm_cast_no_check verified by coqc: 429 / 429
+RRBA7/BSIM7 vm_cast_no_check verified by coqc: 442 / 442
 coqchk -norec failed: 0
 
 === Print Assumptions FAR7_000.nonhalt_000_00 (sample) ===
@@ -41,10 +37,5 @@ PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
 PArray.array : Type -> Type
 PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
 
-Warning: /mnt/Nvme-Man/busy_beaver/bb7/coq_env/busycoq-BB6/verify/BigInt was
-previously bound to BusyCoq.BigInt; it is remapped to BigInt
-[overriding-logical-loadpath,filesystem,default]
-While loading initial state:
-Warning: The native-compiler option is deprecated. To compile native files
-ahead of time, use the coqnative binary instead.
-[deprecated-native-compiler-option,deprecated-since-8.14,deprecated,default]
+=== Print Assumptions BlockSim72.accel_halts / accel_nonhalts ===
+Closed under the global context (0 axioms)
