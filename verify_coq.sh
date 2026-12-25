@@ -70,7 +70,7 @@ cd "$WORKDIR/verify"
 COQ_FLAGS="$(cat _CoqProject)"
 echo "[verify_coq] Building BusyCoq core prerequisites (jobs=$JOBS)..."
 make Makefile.coq >/dev/null
-make -f Makefile.coq -j"$JOBS" Individual.vo CTL.vo BackwardsReasoning.vo >/dev/null
+make -f Makefile.coq -j"$JOBS" Individual.vo CTL.vo BackwardsReasoning.vo RRBA.vo >/dev/null
 coqc $COQ_FLAGS BB72.v
 coqc $COQ_FLAGS Individual72.v
 coqc $COQ_FLAGS CTL72.v
@@ -80,6 +80,9 @@ cp "$REPO_DIR"/coq/*.v "$WORKDIR/verify/"
 coqc $COQ_FLAGS FAR7_Base.v
 [[ -f CTL7_Base.v ]] && coqc $COQ_FLAGS CTL7_Base.v
 [[ -f BR7_Base.v ]] && coqc $COQ_FLAGS BR7_Base.v
+[[ -f RRBA7_Base.v ]] && coqc $COQ_FLAGS RRBA7_Base.v
+[[ -f CTL7_Decider_Base.v ]] && coqc $COQ_FLAGS CTL7_Decider_Base.v
+[[ -f FAR7_Block2_Base.v ]] && coqc $COQ_FLAGS FAR7_Block2_Base.v
 
 # 5. Select target shards
 shopt -s nullglob
@@ -88,7 +91,7 @@ if [[ "$SAMPLE" -eq 1 ]]; then
     [[ -f FAR7_000.v ]] && shards+=(FAR7_000.v)
     [[ -f FAR7_079.v ]] && shards+=(FAR7_079.v)
 else
-    shards=(FAR7_[0-9][0-9][0-9]*.v CTL7_[0-9][0-9][0-9]*.v BR7_[0-9][0-9][0-9]*.v Extra_FAR7_*.v Extra_CTL7_*.v)
+    shards=(FAR7_[0-9][0-9][0-9]*.v FAR7B2_[0-9]*.v RRBA7_[0-9]*.v CTL7D_[0-9]*.v CTL7_[0-9][0-9][0-9]*.v BR7_[0-9][0-9][0-9]*.v Extra_FAR7_*.v Extra_CTL7_*.v)
 fi
 echo "[verify_coq] Compiling ${#shards[@]} shard(s) with coqc (jobs=$JOBS)..."
 
@@ -100,14 +103,30 @@ export -f compile_one
 export COQ_FLAGS
 printf '%s\n' "${shards[@]}" | xargs -P "$JOBS" -I {} bash -c 'compile_one "$@"' _ {}
 
-# 6. Kernel verification via coqchk -norec (required because coqc uses native_cast_no_check!)
-echo "[verify_coq] Running kernel verification (coqchk -norec) on ${#shards[@]} shard(s)..."
-check_one() {
-    local f="$1"
-    coqchk -R . BusyCoq -Q ./BigInt BigInt -norec "BusyCoq.${f%.v}" >/dev/null 2>&1 || { echo "COQCHK_FAIL $f" >&2; exit 1; }
-}
-export -f check_one
-printf '%s\n' "${shards[@]}" | xargs -P "$JOBS" -I {} bash -c 'check_one "$@"' _ {}
+# 6. Kernel verification via coqchk -norec (required for native_cast_no_check shards).
+# RRBA7_*.v uses vm_cast_no_check, which is kernel-verified directly by coqc at Qed
+# (matching visvirial/busy-beaver-7; running coqchk on RRBA maxT=40k triggers multi-GB RAM usage).
+chk_shards=()
+vm_shards=()
+for f in "${shards[@]}"; do
+    if [[ "$f" == RRBA7_* ]]; then
+        vm_shards+=("$f")
+    else
+        chk_shards+=("$f")
+    fi
+done
+if [[ "${#chk_shards[@]}" -gt 0 ]]; then
+    echo "[verify_coq] Running kernel verification (coqchk -norec) on ${#chk_shards[@]} shard(s)..."
+    check_one() {
+        local f="$1"
+        coqchk -R . BusyCoq -Q ./BigInt BigInt -norec "BusyCoq.${f%.v}" >/dev/null 2>&1 || { echo "COQCHK_FAIL $f" >&2; exit 1; }
+    }
+    export -f check_one
+    printf '%s\n' "${chk_shards[@]}" | xargs -P "$JOBS" -I {} bash -c 'check_one "$@"' _ {}
+fi
+if [[ "${#vm_shards[@]}" -gt 0 ]]; then
+    echo "[verify_coq] Skipping coqchk on ${#vm_shards[@]} RRBA7 shard(s) (vm_cast_no_check kernel-verified by coqc at Qed)."
+fi
 
 # 7. Axiom audit on sample lemma
 cat > _chk_assump.v <<'EOF'
@@ -118,5 +137,5 @@ echo "[verify_coq] Print Assumptions FAR7_000.nonhalt_000_00:"
 coqc $COQ_FLAGS _chk_assump.v 2>&1 | grep -vE '^(Warning:|While loading|\[|previously bound|ahead of time)' || true
 rm -f _chk_assump.*
 
-total_lemmas=$(grep -hE '^Lemma (nonhalt|ctl|br)_' "${shards[@]}" | wc -l)
-echo "[verify_coq] SUCCESS: ${#shards[@]}/${#shards[@]} shard(s) ($total_lemmas lemmas) passed coqc + coqchk -norec (0 Admitted)."
+total_lemmas=$(grep -hE '^Lemma (nonhalt|ctl|ctld|rrba|farb2|br)_' "${shards[@]}" | wc -l)
+echo "[verify_coq] SUCCESS: ${#shards[@]}/${#shards[@]} shard(s) ($total_lemmas lemmas) verified (${#chk_shards[@]} coqchk -norec, ${#vm_shards[@]} coqc vm_cast_no_check, 0 Admitted)."
