@@ -14,6 +14,8 @@ bb7_nonhalt_rrba_certs.jsonl.gz
 bb7_nonhalt_rrba_coq.txt
 bb7_blocksim_certs.jsonl.gz
 bb7_blocksim_coq.txt
+bb7_bouncer_certs.jsonl.gz
+bb7_bouncer_coq.txt
 bb7_children_offshoot_far_certs.jsonl.gz
 bb7_embedded_bb6_nonhalt.txt
 bb7_cpu_hits_audited.csv

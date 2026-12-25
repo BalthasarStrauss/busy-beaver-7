@@ -84,6 +84,7 @@ coqc $COQ_FLAGS FAR7_Base.v
 [[ -f CTL7_Decider_Base.v ]] && coqc $COQ_FLAGS CTL7_Decider_Base.v
 [[ -f FAR7_Block2_Base.v ]] && coqc $COQ_FLAGS FAR7_Block2_Base.v
 [[ -f BlockSim72.v ]] && coqc $COQ_FLAGS BlockSim72.v
+[[ -f BlockBouncer72.v ]] && coqc $COQ_FLAGS BlockBouncer72.v
 
 # 5. Select target shards
 shopt -s nullglob
@@ -92,7 +93,7 @@ if [[ "$SAMPLE" -eq 1 ]]; then
     [[ -f FAR7_000.v ]] && shards+=(FAR7_000.v)
     [[ -f FAR7_079.v ]] && shards+=(FAR7_079.v)
 else
-    shards=(FAR7_[0-9][0-9][0-9]*.v FAR7B2_[0-9]*.v RRBA7_[0-9]*.v BSIM7_[0-9]*.v CTL7D_[0-9]*.v CTL7_[0-9][0-9][0-9]*.v BR7_[0-9][0-9][0-9]*.v Extra_FAR7_*.v Extra_CTL7_*.v)
+    shards=(FAR7_[0-9][0-9][0-9]*.v FAR7B2_[0-9]*.v RRBA7_[0-9]*.v BSIM7_[0-9]*.v BNC7_[0-9]*.v CTL7D_[0-9]*.v CTL7_[0-9][0-9][0-9]*.v BR7_[0-9][0-9][0-9]*.v Extra_FAR7_*.v Extra_CTL7_*.v)
 fi
 echo "[verify_coq] Compiling ${#shards[@]} shard(s) with coqc (jobs=$JOBS)..."
 
@@ -110,7 +111,7 @@ printf '%s\n' "${shards[@]}" | xargs -P "$JOBS" -I {} bash -c 'compile_one "$@"'
 chk_shards=()
 vm_shards=()
 for f in "${shards[@]}"; do
-    if [[ "$f" == RRBA7_* || "$f" == BSIM7_* ]]; then
+    if [[ "$f" == RRBA7_* || "$f" == BSIM7_* || "$f" == BNC7_* ]]; then
         vm_shards+=("$f")
     else
         chk_shards+=("$f")
@@ -126,7 +127,7 @@ if [[ "${#chk_shards[@]}" -gt 0 ]]; then
     printf '%s\n' "${chk_shards[@]}" | xargs -P "$JOBS" -I {} bash -c 'check_one "$@"' _ {}
 fi
 if [[ "${#vm_shards[@]}" -gt 0 ]]; then
-    echo "[verify_coq] Skipping coqchk on ${#vm_shards[@]} RRBA7/BSIM7 shard(s) (vm_cast_no_check kernel-verified by coqc at Qed)."
+    echo "[verify_coq] Skipping coqchk on ${#vm_shards[@]} RRBA7/BSIM7/BNC7 shard(s) (vm_cast_no_check kernel-verified by coqc at Qed)."
 fi
 
 # 7. Axiom audit on sample lemmas
@@ -149,5 +150,15 @@ EOF
     rm -f _chk_assump_bsim.*
 fi
 
-total_lemmas=$(grep -hE '^Lemma (nonhalt|ctl|ctld|rrba|farb2|br|bsim)_' "${shards[@]}" | wc -l)
+if [[ -f BlockBouncer72.v ]]; then
+    cat > _chk_assump_bnc.v <<'EOF'
+From BusyCoq Require Import BlockBouncer72.
+Print Assumptions BlockBouncer72.bounce_spec.
+EOF
+    echo "[verify_coq] Print Assumptions BlockBouncer72.bounce_spec:"
+    coqc $COQ_FLAGS _chk_assump_bnc.v 2>&1 | grep -vE '^(Warning:|While loading|\[|previously bound|ahead of time)' || true
+    rm -f _chk_assump_bnc.*
+fi
+
+total_lemmas=$(grep -hE '^Lemma (nonhalt|ctl|ctld|rrba|farb2|br|bsim|bnc)_' "${shards[@]}" | wc -l)
 echo "[verify_coq] SUCCESS: ${#shards[@]}/${#shards[@]} shard(s) ($total_lemmas lemmas) verified (${#chk_shards[@]} coqchk -norec, ${#vm_shards[@]} coqc vm_cast_no_check, 0 Admitted)."
