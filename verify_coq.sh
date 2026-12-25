@@ -111,7 +111,7 @@ printf '%s\n' "${shards[@]}" | xargs -P "$JOBS" -I {} bash -c 'compile_one "$@"'
 chk_shards=()
 vm_shards=()
 for f in "${shards[@]}"; do
-    if [[ "$f" == RRBA7_* || "$f" == BSIM7_* || "$f" == BNC7_* ]]; then
+    if [[ "$f" == RRBA7_* || "$f" == BSIM7_* || "$f" == BNC7_* || "$f" == CTL7D_* ]]; then
         vm_shards+=("$f")
     else
         chk_shards+=("$f")
