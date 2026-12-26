@@ -1,0 +1,102 @@
+(* CTL7D_2141.v — 25 machine-checked BB(7) CTL/FAR/MitM_CTL proofs (shard 2141) *)
+From BusyCoq Require Import CTL7_Decider_Base.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_00 : ~halts (TM_from_str "1RB1RF_1LC1RA_1RD0LC_1LE0RB_0LB0LE_1RG---_1LG1LE") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LF_1RC1LA_1LD0RC_1RE0LB_0RB0RE_1LG---_1RG1RE") (RWL_mod_FAR 20000 10000 2 3200 2 2 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_01 : ~halts (TM_from_str "1RB1RF_1LC1RA_1RD0LC_1LE0RB_0RF0LE_0LG---_0LB1RC") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LF_1RC1LA_1LD0RC_1RE0LB_0LF0RE_0RG---_0RB1LC") (RWL_mod_FAR 20000 10000 2 3200 2 2 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_02 : ~halts (TM_from_str "1RB1RF_1LC1RC_1RE0LD_1LB0LC_1RA0RF_1RG0RC_1LD---") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LF_1RC1LC_1LE0RD_1RB0RC_1LA0LF_1LG0LC_1RD---") (RWL_mod_FAR 20000 10000 4 3200 2 2 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_03 : ~halts (TM_from_str "1RB1RF_1LC1RE_0LD0LC_1RD1LB_---0RA_0RG0RG_1LC1LD") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LF_1RC1LE_0RD0RC_1LD1RB_---0LA_0LG0LG_1RC1RD") (RWL_mod_FAR 20000 10000 3 3200 2 4 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD CPS_LRU_FAR mir=True *)
+Lemma ctld_2141_04 : ~halts (TM_from_str "1RB1RF_1LC1RE_0LD0LC_1RD1LB_1RG0RA_1RA0RB_1LE---") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LF_1RC1LE_0RD0RC_1LD1RB_1LG0LA_1LA0LB_1RE---") (CPS_LRU_FAR 20000 10000 4 3200 1 6 1 0)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_05 : ~halts (TM_from_str "1RB1RF_1LC1RE_0RE0RD_1LA1LD_1RA0RC_1RG0LF_1LD---") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LF_1RC1LE_0LE0LD_1RA1RD_1LA0LC_1LG0RF_1RD---") (RWL_mod_FAR 20000 10000 3 3200 2 6 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_06 : ~halts (TM_from_str "1RB1RF_1LC1RE_1LA0LD_1LC1LD_0RG1RF_0RA1RB_---1RF") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LF_1RC1LE_1RA0RD_1RC1RD_0LG1LF_0LA1LB_---1LF") (RWL_mod_FAR 20000 10000 3 3200 2 2 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_07 : ~halts (TM_from_str "1RB1RF_1LC1RG_0LA0LD_0RE0LB_1RA0RB_0LD0RD_0LE---") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LF_1RC1LG_0RA0RD_0LE0RB_1LA0LB_0RD0LD_0RE---") (RWL_mod_FAR 20000 10000 3 3200 2 2 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_08 : ~halts (TM_from_str "1RB1RF_1RC0LE_1RD1RF_1LB1LG_1LD1LE_0RF1RA_---0LD") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LF_1LC0RE_1LD1LF_1RB1RG_1RD1RE_0LF1LA_---0RD") (RWL_mod_FAR 20000 10000 3 3200 2 4 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_09 : ~halts (TM_from_str "1RB1RF_1RC0LF_1LD---_1RE1LE_1RA0LD_0RG0RD_0LD0LC") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LF_1LC0RF_1RD---_1LE1RE_1LA0RD_0LG0LD_0RD0RC") (RWL_mod_FAR 20000 10000 8 3200 2 2 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_10 : ~halts (TM_from_str "1RB1RF_1RC0LF_1LD1RA_0RA0LE_1LD1LE_0LD0LG_---1LB") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LF_1LC0RF_1RD1LA_0LA0RE_1RD1RE_0RD0RG_---1RB") (RWL_mod_FAR 20000 10000 2 3200 2 6 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_11 : ~halts (TM_from_str "1RB1RF_1RC0RA_1RD---_0LE1LE_1LF1LD_1LG0LB_1RB0LF") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LF_1LC0LA_1LD---_0RE1RE_1RF1RD_1RG0RB_1LB0RF") (RWL_mod_FAR 20000 10000 2 3200 2 2 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_12 : ~halts (TM_from_str "1RB1RF_1RC1LD_1LB1RE_1LB0LD_0RA1RG_---0RD_1RD0RG") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LF_1LC1RD_1RB1LE_1RB0RD_0LA1LG_---0LD_1LD0LG") (RWL_mod_FAR 20000 10000 6 3200 2 2 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_13 : ~halts (TM_from_str "1RB1RF_1RC1LD_1LD0RG_0LF0LE_0LD1LE_0RA0LB_0RA---") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LF_1LC1RD_1RD0LG_0RF0RE_0RD1RE_0LA0RB_0LA---") (RWL_mod_FAR 20000 10000 4 3200 2 2 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_14 : ~halts (TM_from_str "1RB1RF_1RC1RG_1LD1LC_1LE0LD_0RA0LD_0RA1RA_1LF---") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LF_1LC1LG_1RD1RC_1RE0RD_0LA0RD_0LA1LA_1RF---") (RWL_mod_FAR 20000 10000 2 3200 2 4 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD CPS_LRU_FAR mir=True *)
+Lemma ctld_2141_15 : ~halts (TM_from_str "1RB1RG_0LC---_0RD1LD_1LE1RF_1LC0LE_1RF0RA_1LE0RD") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LG_0RC---_0LD1RD_1RE1LF_1RC0RE_1LF0LA_1RE0LD") (CPS_LRU_FAR 20000 10000 4 3200 1 2 1 0)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_16 : ~halts (TM_from_str "1RB1RG_0LC1RD_1LA1LC_0RG0RE_0RF0RC_0LA---_1RA0LG") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LG_0RC1LD_1RA1RC_0LG0LE_0LF0LC_0RA---_1LA0RG") (RWL_mod_FAR 20000 10000 2 3200 2 6 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_17 : ~halts (TM_from_str "1RB1RG_0LC1RF_1RC1LD_1LE0LC_1RF0LD_1RA0RE_0RE---") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LG_0RC1LF_1LC1RD_1RE0RC_1LF0RD_1LA0LE_0LE---") (RWL_mod_FAR 20000 10000 2 3200 2 6 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_18 : ~halts (TM_from_str "1RB1RG_0RC---_1LD1RA_1LE1LD_0RF0LE_0LD1RB_1RA1RC") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LG_0LC---_1RD1LA_1RE1RD_0LF0RE_0RD1LB_1LA1LC") (RWL_mod_FAR 20000 10000 3 3200 2 6 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD CPS_LRU_FAR mir=True *)
+Lemma ctld_2141_19 : ~halts (TM_from_str "1RB1RG_0RC---_1RD0LG_1LE1LF_0RA0LF_1LG1LD_1RE1LC") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LG_0LC---_1LD0RG_1RE1RF_0LA0RF_1RG1RD_1LE1RC") (CPS_LRU_FAR 20000 10000 4 3200 1 2 1 0)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_20 : ~halts (TM_from_str "1RB1RG_0RC0LE_1RD1LA_1LB0RA_1LB1LF_0RA1LA_0RB---") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LG_0LC0RE_1LD1RA_1RB0LA_1RB1RF_0LA1RA_0LB---") (RWL_mod_FAR 20000 10000 4 3200 2 2 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_21 : ~halts (TM_from_str "1RB1RG_0RC0LF_0LD---_1RC1LE_1RA1LF_0LG0RG_1RE0LB") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LG_0LC0RF_0RD---_1LC1RE_1LA1RF_0RG0LG_1LE0RB") (RWL_mod_FAR 20000 10000 6 3200 2 2 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_22 : ~halts (TM_from_str "1RB1RG_0RC1RD_1RD---_1LE0RB_0LF1LD_0LA0RD_0LG0LE") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LG_0LC1LD_1LD---_1RE0LB_0RF1RD_0RA0LD_0RG0RE") (RWL_mod_FAR 20000 10000 4 3200 2 6 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_23 : ~halts (TM_from_str "1RB1RG_1LC0LB_---1LD_1LE1LD_1RF0LE_1RA1RG_0RE0LF") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LG_1RC0RB_---1RD_1RE1RD_1LF0RE_1LA1LG_0LE0RF") (RWL_mod_FAR 40000 20000 6 3200 2 6 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
+
+(* CTLD RWL_mod_FAR mir=True *)
+Lemma ctld_2141_24 : ~halts (TM_from_str "1RB1RG_1LC0LD_1RB0LB_1LD1LE_1LF---_0RA0LG_0RB0RG") c0.
+Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB1LG_1RC0RD_1LB0RB_1RD1RE_1RF---_0LA0RG_0LB0LG") (RWL_mod_FAR 20000 10000 1 3200 2 4 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
