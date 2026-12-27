@@ -1,4 +1,4 @@
-(* FAR7_022.v — 100 machine-checked BB(7) NONHALT_FAR proofs (shard 22/78) *)
+(* FAR7_022.v — 99 machine-checked BB(7) NONHALT_FAR proofs (shard 22/78) *)
 From BusyCoq Require Import FAR7_Base.
 
 Local Definition dfa_0 : ExplicitDFA.config_t := [(0%uint63, 1%uint63); (2%uint63, 3%uint63); (4%uint63, 5%uint63); (6%uint63, 7%uint63); (8%uint63, 9%uint63); (10%uint63, 11%uint63); (12%uint63, 13%uint63); (14%uint63, 15%uint63); (16%uint63, 17%uint63); (18%uint63, 19%uint63); (20%uint63, 21%uint63); (22%uint63, 23%uint63); (24%uint63, 25%uint63); (26%uint63, 27%uint63); (28%uint63, 29%uint63); (30%uint63, 31%uint63); (32%uint63, 33%uint63); (34%uint63, 35%uint63); (36%uint63, 37%uint63); (38%uint63, 39%uint63); (40%uint63, 41%uint63); (42%uint63, 43%uint63); (44%uint63, 45%uint63); (46%uint63, 47%uint63); (48%uint63, 49%uint63); (50%uint63, 51%uint63); (52%uint63, 53%uint63); (54%uint63, 55%uint63); (56%uint63, 57%uint63); (58%uint63, 59%uint63); (60%uint63, 61%uint63); (62%uint63, 63%uint63); (0%uint63, 1%uint63); (2%uint63, 3%uint63); (4%uint63, 5%uint63); (6%uint63, 7%uint63); (8%uint63, 9%uint63); (10%uint63, 11%uint63); (12%uint63, 13%uint63); (14%uint63, 15%uint63); (16%uint63, 17%uint63); (18%uint63, 19%uint63); (20%uint63, 21%uint63); (22%uint63, 23%uint63); (24%uint63, 25%uint63); (26%uint63, 27%uint63); (28%uint63, 29%uint63); (30%uint63, 31%uint63); (32%uint63, 33%uint63); (34%uint63, 35%uint63); (36%uint63, 37%uint63); (38%uint63, 39%uint63); (40%uint63, 41%uint63); (42%uint63, 43%uint63); (44%uint63, 45%uint63); (46%uint63, 47%uint63); (48%uint63, 49%uint63); (50%uint63, 51%uint63); (52%uint63, 53%uint63); (54%uint63, 55%uint63); (56%uint63, 57%uint63); (58%uint63, 59%uint63); (60%uint63, 61%uint63); (62%uint63, 63%uint63)].
@@ -46,10 +46,6 @@ Proof. apply (prove_far7_mir _ (TM_from_str "1LB0RE_1RB1LC_1RD0LC_1RA0LF_0RD1LD_
 (* ngram_6 mir=True *)
 Lemma nonhalt_022_06 : ~halts (TM_from_str "1RB0LE_1LC---_0LD1LD_1RE0LA_0LC0RF_1RG1RA_1RD0RF") c0.
 Proof. apply (prove_far7_mir _ (TM_from_str "1LB0RE_1RC---_0RD1RD_1LE0RA_0RC0LF_1LG1LA_1LD0LF") dfa_0 524288%N 8000000%N 2000000%N). check_mirror_id7. native_cast_no_check (eq_refl true). Qed.
-
-(* ngram_5 mir=True *)
-Lemma nonhalt_022_07 : ~halts (TM_from_str "1RB0LE_1LC---_1RD1RC_1RE0RG_1LF0RA_0LG1LF_0LA1RG") c0.
-Proof. apply (prove_far7_mir _ (TM_from_str "1LB0RE_1RC---_1LD1LC_1LE0LG_1RF0LA_0RG1RF_0RA1LG") dfa_4 524288%N 8000000%N 2000000%N). check_mirror_id7. native_cast_no_check (eq_refl true). Qed.
 
 (* ngram_6 mir=True *)
 Lemma nonhalt_022_08 : ~halts (TM_from_str "1RB0LE_1LC0LC_1RC0LD_1LB0RE_1RF---_0RA0RG_0RA0RD") c0.

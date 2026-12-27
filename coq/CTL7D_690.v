@@ -1,4 +1,4 @@
-(* CTL7D_690.v — 25 machine-checked BB(7) CTL/FAR/MitM_CTL proofs (shard 690) *)
+(* CTL7D_690.v — 24 machine-checked BB(7) CTL/FAR/MitM_CTL proofs (shard 690) *)
 From BusyCoq Require Import CTL7_Decider_Base.
 
 (* CTLD RWL_mod_FAR mir=True *)
@@ -64,10 +64,6 @@ Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB0LF_0RC1RF_1RE1RD_1RC0LB_0LF
 (* CTLD RWL_mod_FAR mir=True *)
 Lemma ctld_690_15 : ~halts (TM_from_str "1RB0RF_0LC1LG_0LD1RC_1LE1LB_1RA1LC_0RA0RE_---1LD") c0.
 Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB0LF_0RC1RG_0RD1LC_1RE1RB_1LA1RC_0LA0LE_---1RD") (RWL_mod_FAR 20000 10000 6 3200 2 2 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
-
-(* CTLD RWL_mod_FAR mir=True *)
-Lemma ctld_690_16 : ~halts (TM_from_str "1RB0RF_0LC1RA_0RB1LD_1RB1LE_1LA1LF_1LC0LG_0LD---") c0.
-Proof. apply (prove_ctl7_dec_mir _ (TM_from_str "1LB0LF_0RC1LA_0LB1RD_1LB1RE_1RA1RF_1RC0RG_0RD---") (RWL_mod_FAR 20000 10000 1 3200 2 6 4 2)). check_mirror_id7_ctld. vm_cast_no_check (eq_refl true). Qed.
 
 (* CTLD RWL_mod_FAR mir=True *)
 Lemma ctld_690_17 : ~halts (TM_from_str "1RB0RF_0LC1RA_1LB1LD_0RE1LE_1RA0LF_0LD1RG_0RC---") c0.

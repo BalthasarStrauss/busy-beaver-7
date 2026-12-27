@@ -1,13 +1,13 @@
 # BB(7) Coq Proofs
 
-Baseline: `7x2_open_8870546.txt` (`mhyuga`, `visvirial/busy-beaver-7`, `2026-12-22`; `0` overlap with `halt_main`, `halt_accel`, or `nonhalt_cyclers_tc_accel`).
+Baseline: `7x2_open_8870546.txt` (`mhyuga`, `visvirial/busy-beaver-7`, `2026-12-22`; `0` overlap with `halt_main`, `halt_accel`, `nonhalt_cyclers_tc_accel`, or `#bb7` Dec 24–26 submissions).
 
 | Files | Count | Status |
 | :--- | ---: | :--- |
-| `coq/` (`FAR7_000.v .. FAR7_195.v`, `RRBA7_000.v .. RRBA7_3405.v`, `BSIM7_000.v .. BSIM7_11492.v`, `CTL7D_000.v .. CTL7D_6121.v`, `IND7_000.v .. IND7_151.v`, `BEC7_000.v .. BEC7_2159.v`) | `252,264` | Coq `8.20.1`, `0` `Admitted` (`FAR7`: `17,618` (`191` `coqchk -norec`); `RRBA7`: `15,072` (`2438` `vm_cast_no_check`); `BSIM7`: `13,270` (`13,137` halt, `133` non-halt; `11462` axiom-free `vm_cast_no_check`); `CTL7D`: `150,225` (`6122` `vm_cast_no_check`); `IND7`: `3,728` (`152` axiom-free `vm_cast_no_check`); `BEC7`: `52,353` (`2160` axiom-free `vm_cast_no_check`); 2 proven by >1 family) |
-| `coq/Extra_*.v`, `bb7_children_offshoot_nonhalt.txt` | `457` | Coq `8.20.1`: `6/6` `coqchk -norec`, `0` `Admitted` (`380` `halt_accel` + `69` `gpulin34` children + `8` offshoot) |
+| `coq/` (`FAR7_000.v .. FAR7_195.v`, `RRBA7_000.v .. RRBA7_3405.v`, `BSIM7_000.v .. BSIM7_11492.v`, `CTL7D_000.v .. CTL7D_6121.v`, `IND7_000.v .. IND7_151.v`, `BEC7_000.v .. BEC7_2159.v`) | `252,113` | Coq `8.20.1`, `0` `Admitted` (`FAR7`: `17,614` (`191` `coqchk -norec`); `RRBA7`: `15,072` (`2438` `vm_cast_no_check`); `BSIM7`: `13,124` (`12,991` halt, `133` non-halt; `11347` axiom-free `vm_cast_no_check`); `CTL7D`: `150,224` (`6122` `vm_cast_no_check`); `IND7`: `3,728` (`152` axiom-free `vm_cast_no_check`); `BEC7`: `52,353` (`2160` axiom-free `vm_cast_no_check`); 2 proven by >1 family) |
+| `coq/Extra_*.v`, `bb7_children_offshoot_nonhalt.txt` | `90` | Coq `8.20.1`: `5/5` `coqchk -norec`, `0` `Admitted` (`57` `halt_accel` + `25` `gpulin34` children + `8` offshoot) |
 
-Total: **`252,721`** formally verified Coq proofs. Lists: `bb7_coq_nonhalt.txt` (`239,127`), `bb7_coq_halt.txt` (`13,137`), and `bb7_children_offshoot_nonhalt.txt` (`457`).
+Total: **`252,203`** formally verified Coq proofs. Lists: `bb7_coq_nonhalt.txt` (`239,122`), `bb7_coq_halt.txt` (`12,991`), and `bb7_children_offshoot_nonhalt.txt` (`90`).
 
 Only formal Coq `8.20.1` proofs (`0` `Admitted`) are published here (`ccz181078/busycoq` `2e097796` + PR `#126` `5f6d8296`).
 
