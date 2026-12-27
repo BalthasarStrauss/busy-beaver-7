@@ -1,0 +1,6 @@
+(* RRBA7_3038.v — 1 machine-checked BB(7) RRBA proofs (shard 3038) *)
+From BusyCoq Require Import RRBA7_Base.
+
+(* RRBA RL mir=False *)
+Lemma rrba_3038_00 : ~halts (TM_from_str "1RB0LE_0RC1RA_1LD0LF_1LE0RE_0RF1LA_1RG---_1RD0RB") c0.
+Proof. apply (rrba72_loop1_correct _ (8%nat, 16%nat) 1%nat 0%nat 2000%N). vm_cast_no_check (eq_refl true). Qed.

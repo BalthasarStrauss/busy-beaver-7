@@ -2,7 +2,7 @@
 # Reproducible one-command Coq 8.20.1 + coqchk -norec verification for BB(7) proofs.
 # Usage:
 #   ./verify_coq.sh              # Full check of all coq/*.v shards
-#   ./verify_coq.sh --sample     # Fast smoke check (FAR7_000.v + FAR7_079.v)
+#   ./verify_coq.sh --sample     # Fast smoke check (1 shard per family)
 #   ./verify_coq.sh --jobs 8 --workdir .busycoq_build
 set -euo pipefail
 
@@ -34,7 +34,7 @@ command -v git >/dev/null 2>&1 || { echo "ERROR: git not found in PATH." >&2; ex
 echo "[verify_coq] $(coqc --version | head -n 1)"
 
 # 1. Check 0 Admitted across all proof files
-admitted_cnt=$(grep -h 'Admitted' "$REPO_DIR"/coq/*.v 2>/dev/null | wc -l || true)
+admitted_cnt=$(find "$REPO_DIR/coq" -maxdepth 1 -name '*.v' -print0 | xargs -0 -r grep -h 'Admitted' 2>/dev/null | wc -l || true)
 if [[ "$admitted_cnt" -ne 0 ]]; then
     echo "ERROR: Found $admitted_cnt Admitted occurrence(s) in coq/*.v!" >&2
     exit 1
@@ -70,18 +70,20 @@ cd "$WORKDIR/verify"
 COQ_FLAGS="$(cat _CoqProject)"
 echo "[verify_coq] Building BusyCoq core prerequisites (jobs=$JOBS)..."
 make Makefile.coq >/dev/null
-make -f Makefile.coq -j"$JOBS" Individual.vo CTL.vo BackwardsReasoning.vo RRBA.vo >/dev/null
+make -f Makefile.coq -j"$JOBS" Individual.vo CTL.vo BackwardsReasoning.vo RRBA.vo Inductive.vo >/dev/null
 coqc $COQ_FLAGS BB72.v
 coqc $COQ_FLAGS Individual72.v
 coqc $COQ_FLAGS CTL72.v
 
 # 4. Copy repo coq/*.v and compile base files
-cp "$REPO_DIR"/coq/*.v "$WORKDIR/verify/"
+find "$REPO_DIR/coq" -maxdepth 1 -name '*.v' -print0 | xargs -0 -r cp -t "$WORKDIR/verify/"
 coqc $COQ_FLAGS FAR7_Base.v
 [[ -f CTL7_Base.v ]] && coqc $COQ_FLAGS CTL7_Base.v
 [[ -f BR7_Base.v ]] && coqc $COQ_FLAGS BR7_Base.v
 [[ -f RRBA7_Base.v ]] && coqc $COQ_FLAGS RRBA7_Base.v
 [[ -f CTL7_Decider_Base.v ]] && coqc $COQ_FLAGS CTL7_Decider_Base.v
+[[ -f IND7_Base.v ]] && coqc $COQ_FLAGS IND7_Base.v
+[[ -f BEC7_Base.v ]] && coqc $COQ_FLAGS BEC7_Base.v
 [[ -f FAR7_Block2_Base.v ]] && coqc $COQ_FLAGS FAR7_Block2_Base.v
 [[ -f BlockSim72.v ]] && coqc $COQ_FLAGS BlockSim72.v
 [[ -f BlockBouncer72.v ]] && coqc $COQ_FLAGS BlockBouncer72.v
@@ -90,10 +92,11 @@ coqc $COQ_FLAGS FAR7_Base.v
 shopt -s nullglob
 if [[ "$SAMPLE" -eq 1 ]]; then
     shards=()
-    [[ -f FAR7_000.v ]] && shards+=(FAR7_000.v)
-    [[ -f FAR7_079.v ]] && shards+=(FAR7_079.v)
+    for sf in FAR7_000.v FAR7_079.v RRBA7_000.v BSIM7_000.v CTL7D_000.v IND7_000.v BEC7_000.v; do
+        [[ -f "$sf" ]] && shards+=("$sf")
+    done
 else
-    shards=(FAR7_[0-9][0-9][0-9]*.v FAR7B2_[0-9]*.v RRBA7_[0-9]*.v BSIM7_[0-9]*.v BNC7_[0-9]*.v CTL7D_[0-9]*.v CTL7_[0-9][0-9][0-9]*.v BR7_[0-9][0-9][0-9]*.v Extra_FAR7_*.v Extra_CTL7_*.v)
+    shards=(FAR7_[0-9][0-9][0-9]*.v FAR7B2_[0-9]*.v RRBA7_[0-9]*.v BSIM7_[0-9]*.v BNC7_[0-9]*.v CTL7D_[0-9]*.v IND7_[0-9]*.v BEC7_[0-9]*.v CTL7_[0-9][0-9][0-9]*.v BR7_[0-9][0-9][0-9]*.v Extra_FAR7_*.v Extra_CTL7_*.v)
 fi
 echo "[verify_coq] Compiling ${#shards[@]} shard(s) with coqc (jobs=$JOBS)..."
 
@@ -111,7 +114,7 @@ printf '%s\n' "${shards[@]}" | xargs -P "$JOBS" -I {} bash -c 'compile_one "$@"'
 chk_shards=()
 vm_shards=()
 for f in "${shards[@]}"; do
-    if [[ "$f" == RRBA7_* || "$f" == BSIM7_* || "$f" == BNC7_* || "$f" == CTL7D_* ]]; then
+    if [[ "$f" == RRBA7_* || "$f" == BSIM7_* || "$f" == BNC7_* || "$f" == CTL7D_* || "$f" == IND7_* || "$f" == BEC7_* ]]; then
         vm_shards+=("$f")
     else
         chk_shards+=("$f")
@@ -127,19 +130,21 @@ if [[ "${#chk_shards[@]}" -gt 0 ]]; then
     printf '%s\n' "${chk_shards[@]}" | xargs -P "$JOBS" -I {} bash -c 'check_one "$@"' _ {}
 fi
 if [[ "${#vm_shards[@]}" -gt 0 ]]; then
-    echo "[verify_coq] Skipping coqchk on ${#vm_shards[@]} RRBA7/BSIM7/BNC7/CTL7D shard(s) (vm_cast_no_check kernel-verified by coqc at Qed)."
+    echo "[verify_coq] Skipping coqchk on ${#vm_shards[@]} RRBA7/BSIM7/BNC7/CTL7D/IND7/BEC7 shard(s) (vm_cast_no_check kernel-verified by coqc at Qed)."
 fi
 
 # 7. Axiom audit on sample lemmas
-cat > _chk_assump.v <<'EOF'
+if [[ -f FAR7_000.vo ]]; then
+    cat > _chk_assump.v <<'EOF'
 From BusyCoq Require Import FAR7_000.
 Print Assumptions FAR7_000.nonhalt_000_00.
 EOF
-echo "[verify_coq] Print Assumptions FAR7_000.nonhalt_000_00:"
-coqc $COQ_FLAGS _chk_assump.v 2>&1 | grep -vE '^(Warning:|While loading|\[|previously bound|ahead of time)' || true
-rm -f _chk_assump.*
+    echo "[verify_coq] Print Assumptions FAR7_000.nonhalt_000_00:"
+    coqc $COQ_FLAGS _chk_assump.v 2>&1 | grep -vE '^(Warning:|While loading|\[|previously bound|ahead of time)' || true
+    rm -f _chk_assump.*
+fi
 
-if [[ -f BlockSim72.v ]]; then
+if [[ -f BlockSim72.vo ]]; then
     cat > _chk_assump_bsim.v <<'EOF'
 From BusyCoq Require Import BlockSim72.
 Print Assumptions BlockSim72.accel_halts.
@@ -150,7 +155,7 @@ EOF
     rm -f _chk_assump_bsim.*
 fi
 
-if [[ -f BlockBouncer72.v ]]; then
+if [[ -f BlockBouncer72.vo ]]; then
     cat > _chk_assump_bnc.v <<'EOF'
 From BusyCoq Require Import BlockBouncer72.
 Print Assumptions BlockBouncer72.bounce_spec.
@@ -160,5 +165,25 @@ EOF
     rm -f _chk_assump_bnc.*
 fi
 
-total_lemmas=$(grep -hE '^Lemma (nonhalt|ctl|ctld|rrba|farb2|br|bsim|bnc)_' "${shards[@]}" | wc -l)
+if [[ -f IND7_000.vo ]]; then
+    cat > _chk_assump_ind7.v <<'EOF'
+From BusyCoq Require Import IND7_000.
+Print Assumptions IND7_000.ind7_000_00.
+EOF
+    echo "[verify_coq] Print Assumptions IND7_000.ind7_000_00:"
+    coqc $COQ_FLAGS _chk_assump_ind7.v 2>&1 | grep -vE '^(Warning:|While loading|\[|previously bound|ahead of time)' || true
+    rm -f _chk_assump_ind7.*
+fi
+
+if [[ -f BEC7_000.vo ]]; then
+    cat > _chk_assump_bec7.v <<'EOF'
+From BusyCoq Require Import BEC7_000.
+Print Assumptions BEC7_000.bec7_000_00.
+EOF
+    echo "[verify_coq] Print Assumptions BEC7_000.bec7_000_00:"
+    coqc $COQ_FLAGS _chk_assump_bec7.v 2>&1 | grep -vE '^(Warning:|While loading|\[|previously bound|ahead of time)' || true
+    rm -f _chk_assump_bec7.*
+fi
+
+total_lemmas=$(printf '%s\0' "${shards[@]}" | xargs -0 -r grep -hE '^Lemma (nonhalt|ctl|ctld|ind7|bec7|rrba|farb2|br|bsim|bnc)_' | wc -l)
 echo "[verify_coq] SUCCESS: ${#shards[@]}/${#shards[@]} shard(s) ($total_lemmas lemmas) verified (${#chk_shards[@]} coqchk -norec, ${#vm_shards[@]} coqc vm_cast_no_check, 0 Admitted)."

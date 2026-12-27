@@ -1,0 +1,7 @@
+(* BSIM7_9705.v — 1 axiom-free machine-checked BB(7) BlockSim72 proofs (shard 9705) *)
+From BusyCoq Require Import Individual72 BlockSim72.
+Require Import String PArith NArith List. Import ListNotations. Open Scope string.
+
+(* BlockSim72 HALT steps=175922128892609 ops=37574280 p=12 *)
+Lemma bsim_9705_00 : halts (TM_from_str "1RB1LE_1RC0LF_1RD0RF_0LE0RE_0LA1LD_1LE1RG_1RB---") c0.
+Proof. apply (accel_halts _ 12 (N.to_nat 200000) 37574296). vm_cast_no_check (eq_refl (Some true)). Qed.

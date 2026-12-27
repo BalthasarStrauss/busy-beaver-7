@@ -1,0 +1,74 @@
+(* IND7_085.v — 18 machine-checked axiom-free BB(7) Inductive72 proofs (shard 85) *)
+From BusyCoq Require Import IND7_Base.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_00 : ~halts (TM_from_str "1RB0LD_0RC1LB_1LD0RF_0RE1LA_---0LF_1RG1RF_1RC1LG") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_01 : ~halts (TM_from_str "1RB0LE_0RC1RD_0RD0RG_1LA0LF_1LB1LE_1LB1RC_---1RF") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_02 : ~halts (TM_from_str "1RB0LF_1RC---_1RD1RC_0RE1LD_1LF0RC_0LA0LG_0LB1LD") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_03 : ~halts (TM_from_str "1RB1LA_1LC0RF_1LC0LD_1LE0LG_0RB1LE_1RA1RF_---1RC") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_04 : ~halts (TM_from_str "1RB1LA_1LC0RF_1LG1LD_1LE0LC_0RB0RC_1RA1RF_1RF---") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_05 : ~halts (TM_from_str "1RB1LA_1LC0RF_1LG1LD_1RE0LC_0RB1LE_1RA1RF_1RF---") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_06 : ~halts (TM_from_str "1RB1LA_1LC0RG_1LF1LD_0LE0LC_0RF---_0RB1LF_1RA1RG") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_07 : ~halts (TM_from_str "1RB1LG_1LB1LC_0LD0LB_0RD1RE_---0RF_1RA1RF_0RE1LG") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_08 : ~halts (TM_from_str "1RB1RA_0RC1LB_0RD0RA_1LE1RC_1LE1LF_0LB0LG_---1LE") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_09 : ~halts (TM_from_str "1RB1RA_0RC1LB_1RD1RE_0RE1LF_1LF0RA_1LD1LG_---0LD") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_10 : ~halts (TM_from_str "1RB1RA_1RC1LB_0LD0RA_---1LE_1LG1LF_1LG0LD_0RC0RE") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_11 : ~halts (TM_from_str "1RB1RA_1RC1LB_1LD0RA_---1LE_0LG1LF_0RF0LE_0RA0LC") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_12 : ~halts (TM_from_str "1RB1RA_1RC1LB_1LD0RA_1LG0LE_---1RF_1LF0LD_0RC0RE") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_13 : ~halts (TM_from_str "1RB1RA_1RC1LB_1LD0RF_0RB1LE_1RG0LD_---1RA_0RE1LG") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_14 : ~halts (TM_from_str "1RB1RA_1RC1LB_1RD0RA_1LE1LE_1LG0LF_---1LD_0RC1LG") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_15 : ~halts (TM_from_str "1RB1RB_1RC1RB_1RD1LC_1LE0RA_---1LF_1RG0LE_0RD1LG") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_16 : ~halts (TM_from_str "1RB1RF_1RC0RG_1LD0LE_0RA0LC_1LD0RA_1RA---_1LD1LG") c0.
+Proof. solve_ind7_vm 3000%N. Qed.
+
+(* IND7 default T=3000 *)
+Lemma ind7_085_17 : ~halts (TM_from_str "1RB1RF_1RC0RG_1LD0LE_0RA0LC_1LD0RA_1RA---_1RF1LE") c0.
+Proof. solve_ind7_vm 3000%N. Qed.

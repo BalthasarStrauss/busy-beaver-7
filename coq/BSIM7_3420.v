@@ -1,0 +1,7 @@
+(* BSIM7_3420.v — 1 axiom-free machine-checked BB(7) BlockSim72 proofs (shard 3420) *)
+From BusyCoq Require Import Individual72 BlockSim72.
+Require Import String PArith NArith List. Import ListNotations. Open Scope string.
+
+(* BlockSim72 HALT steps=29733572575206 ops=39125534 p=8 *)
+Lemma bsim_3420_00 : halts (TM_from_str "1RB1LF_0LC1LE_1LA0RD_1LB1RE_0RD1RE_0LG0LA_---1RA") c0.
+Proof. apply (accel_halts _ 8 (N.to_nat 200000) 39125550). vm_cast_no_check (eq_refl (Some true)). Qed.
