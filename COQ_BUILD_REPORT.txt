@@ -1,5 +1,5 @@
 === BB(7) Formal Coq 8.20.1 Build Report ===
-Updated: 2026-12-29T17:32:00Z
+Updated: 2026-12-29T17:43:11Z
 Base files: BEC7_Base.v, CTL7_Base.v, CTL7_Decider_Base.v, FAR7X_Base.v, FAR7_Base.v, IND7_Base.v, RRBA7_Base.v, SBC7_Base.v, BlockSim72.v (ccz181078/busycoq PR #126)
 FAR7   shards: 191 (FAR7_000.v .. FAR7_195.v) | lemmas: 17614
 RRBA7  shards: 3212 | lemmas: 18945
