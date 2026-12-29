@@ -20,8 +20,10 @@ Only formal Coq `8.20.1` proofs (`0` `Admitted`) are published here (`ccz181078/
 | Tag | Scope | Total Coq Proofs |
 | :--- | :--- | ---: |
 | `v1-2026-12-27` | Dec 27 main baseline (`d7d18606`) | `252,203` |
-| `v2-main-2026-12-29` | Main baseline v2 (`+149,609` new; delta lists in [`releases/v2-2026-12-29/`](releases/v2-2026-12-29/)) | `401,812` |
+| `v2-main-2026-12-29` | Main baseline v2 (`+149,609` new; notes in [`releases/v2-2026-12-29/`](releases/v2-2026-12-29/README.md)) | `401,812` |
 | `v2-2026-12-29` | Main baseline v2 + isolated [`andrew_branch_holdouts/`](andrew_branch_holdouts/README.md) (`+11,041`) | `412,853` |
+
+Uncompressed plain-text TM lists & halter `steps`/`ops`/`p` TSVs (Google Drive): https://drive.google.com/drive/folders/1axji6oGSyYUTK2Ia5HnHHkQogym2XLo4
 
 ```bash
 # Latest release (shallow clone)

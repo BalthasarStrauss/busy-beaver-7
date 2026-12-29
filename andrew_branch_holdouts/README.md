@@ -1,6 +1,8 @@
 # Andrew Ducharme's 4 BB(7) Branch Holdout Lists — Coq `8.20.1` Proofs
 
-All four lists are stored isolated from the main baseline (`submission/coq/`) and every proof is formally verified in Coq `8.20.1` (`0` `Admitted`, `0` timed-out/failed).
+All four lists are stored isolated from the main baseline (`coq/`) and every proof is formally verified in Coq `8.20.1` (`0` `Admitted`, `0` timed-out/failed).
+
+Direct uncompressed `.txt` lists and `steps`/`ops`/`p` TSVs without cloning: https://drive.google.com/drive/folders/1jf1T1AIXcI-z19v7RQMMZvc3_4ElkRi7
 
 | List | Input | Coq-Proven | Halt | Non-Halt | Remaining | Max Halter Steps |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
