@@ -29,3 +29,7 @@ bb7_nonhalt_far_b2_coq.txt
 bb7_children_offshoot_far_certs.jsonl.gz
 bb7_embedded_bb6_nonhalt.txt
 bb7_cpu_hits_audited.csv
+bb7_nonhalt_sbc7_certs.jsonl.gz
+bb7_nonhalt_sbc7_coq.txt
+bb7_nonhalt_far7x_certs.jsonl.gz
+bb7_nonhalt_far7x_coq.txt

@@ -1,0 +1,62 @@
+(* SBC7_745.v — 15 machine-checked axiom-free BB(7) SBC7 Binary-Counter Bell proofs (shard 745) *)
+From BusyCoq Require Import SBC7_Base.
+
+(* SBC7 mir=False T0=5000 bsz=3 d0=1000 d1=1010 d1a=101 *)
+Lemma sbc7_745_00 : ~halts (TM_from_str "1RB---_1LC0RF_1RE0LD_1LC1RG_1RB0RA_0RG0LG_0LC0RE") c0.
+Proof. solve_sbc7_vm 5000%N 3%nat C B G (@nil Sym) (@nil Sym) [1;0] (@nil Sym) [1;0;0;0] [1;0;1;0] [1;0;1;0] [1;0;1] [0;0] 15000%N. Qed.
+
+(* SBC7 mir=False T0=5000 bsz=3 d0=1000 d1=1010 d1a=101 *)
+Lemma sbc7_745_01 : ~halts (TM_from_str "1RB---_1LC0RF_1RE0LD_1LC1RG_1RB0RA_0RG1RG_0LC0RE") c0.
+Proof. solve_sbc7_vm 5000%N 3%nat C B G (@nil Sym) (@nil Sym) [1;0] (@nil Sym) [1;0;0;0] [1;0;1;0] [1;0;1;0] [1;0;1] [0;0] 15000%N. Qed.
+
+(* SBC7 mir=False T0=5000 bsz=3 d0=1000 d1=1010 d1a=101 *)
+Lemma sbc7_745_02 : ~halts (TM_from_str "1RB---_1LC0RF_1RE0LD_1LC1RG_1RB0RE_0RG0LB_0LC0RA") c0.
+Proof. solve_sbc7_vm 5000%N 3%nat C B G (@nil Sym) (@nil Sym) [1;0] (@nil Sym) [1;0;0;0] [1;0;1;0] [1;0;1;0] [1;0;1] [0;0] 15000%N. Qed.
+
+(* SBC7 mir=False T0=5000 bsz=3 d0=1000 d1=1010 d1a=101 *)
+Lemma sbc7_745_03 : ~halts (TM_from_str "1RB---_1LC0RF_1RE0LD_1LC1RG_1RB0RE_0RG0LD_0LC0RA") c0.
+Proof. solve_sbc7_vm 5000%N 3%nat C B G (@nil Sym) (@nil Sym) [1;0] (@nil Sym) [1;0;0;0] [1;0;1;0] [1;0;1;0] [1;0;1] [0;0] 15000%N. Qed.
+
+(* SBC7 mir=False T0=5000 bsz=3 d0=1000 d1=1010 d1a=101 *)
+Lemma sbc7_745_04 : ~halts (TM_from_str "1RB---_1LC0RF_1RE0LD_1LC1RG_1RB0RE_0RG0LG_0LC0RA") c0.
+Proof. solve_sbc7_vm 5000%N 3%nat C B G (@nil Sym) (@nil Sym) [1;0] (@nil Sym) [1;0;0;0] [1;0;1;0] [1;0;1;0] [1;0;1] [0;0] 15000%N. Qed.
+
+(* SBC7 mir=False T0=5000 bsz=3 d0=1000 d1=1010 d1a=101 *)
+Lemma sbc7_745_05 : ~halts (TM_from_str "1RB---_1LC0RF_1RE0LD_1LC1RG_1RB0RE_0RG1RG_0LC0RA") c0.
+Proof. solve_sbc7_vm 5000%N 3%nat C B G (@nil Sym) (@nil Sym) [1;0] (@nil Sym) [1;0;0;0] [1;0;1;0] [1;0;1;0] [1;0;1] [0;0] 15000%N. Qed.
+
+(* SBC7 mir=False T0=5000 bsz=3 d0=0001 d1=0101 d1a=01 *)
+Lemma sbc7_745_06 : ~halts (TM_from_str "1RB---_1LC0RF_1RE0LD_1LC1RG_1RB1LF_0RG1RG_0LC0RA") c0.
+Proof. solve_sbc7_vm 5000%N 3%nat D A F (@nil Sym) (@nil Sym) [0;1] (@nil Sym) [0;0;0;1] [0;1;0;1] [0;1;0;1] [0;1] [0;1] 15000%N. Qed.
+
+(* SBC7 mir=False T0=5000 bsz=5 d0=1010 d1=1011 d1a=1 *)
+Lemma sbc7_745_07 : ~halts (TM_from_str "1RB---_1LC0RF_1RE0LD_1LE0RA_1RB0LF_1RG1LC_1RD0RE") c0.
+Proof. solve_sbc7_vm 5000%N 5%nat C B G (@nil Sym) (@nil Sym) [1;0] (@nil Sym) [1;0;1;0] [1;0;1;1] [1;0;1;0] [1] [1;0] 15000%N. Qed.
+
+(* SBC7 mir=True T0=5000 bsz=3 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_745_08 : ~halts (TM_from_str "1RB---_1LC0RF_1RE0LD_1LE0RC_1RB0LG_1RB0RA_0LC1LD") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB---_1RC0LF_1LE0RD_1RE0LC_1LB0RG_1LB0LA_0RC1RD")). check_mirror_id7_bec. solve_sbc7_vm 5000%N 3%nat B C E (@nil Sym) (@nil Sym) [1;0] (@nil Sym) [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [1;0] 15000%N. Qed.
+
+(* SBC7 mir=False T0=5000 bsz=5 d0=1010 d1=1011 d1a=1 *)
+Lemma sbc7_745_09 : ~halts (TM_from_str "1RB---_1LC0RF_1RE0LD_1LE0RE_1RB0LF_1RG1LC_1RD0RA") c0.
+Proof. solve_sbc7_vm 5000%N 5%nat C B G (@nil Sym) (@nil Sym) [1;0] (@nil Sym) [1;0;1;0] [1;0;1;1] [1;0;1;0] [1] [1;0] 15000%N. Qed.
+
+(* SBC7 mir=True T0=5000 bsz=3 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_745_10 : ~halts (TM_from_str "1RB---_1LC0RF_1RE0LD_1LE1LA_0RB0LG_1RB1LA_0LC1RB") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB---_1RC0LF_1LE0RD_1RE1RA_0LB0RG_1LB1RA_0RC1LB")). check_mirror_id7_bec. solve_sbc7_vm 5000%N 3%nat B C E (@nil Sym) (@nil Sym) [1;0] (@nil Sym) [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [1;0] 15000%N. Qed.
+
+(* SBC7 mir=True T0=5000 bsz=3 d0=0001 d1=0101 d1a=01 *)
+Lemma sbc7_745_11 : ~halts (TM_from_str "1RB---_1LC0RF_1RE0LD_1LE1LA_0RB0LG_1RB1LF_0LC1RB") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB---_1RC0LF_1LE0RD_1RE1RA_0LB0RG_1LB1RF_0RC1LB")). check_mirror_id7_bec. solve_sbc7_vm 5000%N 3%nat F D G (@nil Sym) (@nil Sym) [0;1] (@nil Sym) [0;0;0;1] [0;1;0;1] [0;1;0;1] [0;1] [0;1] 15000%N. Qed.
+
+(* SBC7 mir=True T0=5000 bsz=3 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_745_12 : ~halts (TM_from_str "1RB---_1LC0RF_1RE0LD_1LE1LA_0RB0LG_1RB1RA_0LC1LD") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB---_1RC0LF_1LE0RD_1RE1RA_0LB0RG_1LB1LA_0RC1RD")). check_mirror_id7_bec. solve_sbc7_vm 5000%N 3%nat B C E (@nil Sym) (@nil Sym) [1;0] (@nil Sym) [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [1;0] 15000%N. Qed.
+
+(* SBC7 mir=True T0=5000 bsz=3 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_745_13 : ~halts (TM_from_str "1RB---_1LC0RF_1RE0LD_1LE1LA_0RB0LG_1RB1RF_0LC1LD") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB---_1RC0LF_1LE0RD_1RE1RA_0LB0RG_1LB1LF_0RC1RD")). check_mirror_id7_bec. solve_sbc7_vm 5000%N 3%nat B C E (@nil Sym) (@nil Sym) [1;0] (@nil Sym) [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [1;0] 15000%N. Qed.
+
+(* SBC7 mir=True T0=5000 bsz=3 d0=0001 d1=0101 d1a=01 *)
+Lemma sbc7_745_14 : ~halts (TM_from_str "1RB---_1LC0RF_1RE0LD_1LE1LA_1RB0LG_1RB0RG_0LC1LD") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB---_1RC0LF_1LE0RD_1RE1RA_1LB0RG_1LB0LG_0RC1RD")). check_mirror_id7_bec. solve_sbc7_vm 5000%N 3%nat F D G (@nil Sym) (@nil Sym) [0;1] (@nil Sym) [0;0;0;1] [0;1;0;1] [0;1;0;1] [0;1] [0;1] 15000%N. Qed.
