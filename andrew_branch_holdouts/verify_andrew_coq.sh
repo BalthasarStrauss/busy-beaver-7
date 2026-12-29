@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Reproducible Coq 8.20.1 verification for Andrew Ducharme's 4 isolated branch holdout lists.
+# Reproducible Coq 8.20.1 verification for Andrew Ducharme's 5 isolated branch holdout lists.
 # Usage:
-#   ./verify_andrew_coq.sh                                    # verify all 4 lists in full
+#   ./verify_andrew_coq.sh                                    # verify all 5 lists in full
 #   ./verify_andrew_coq.sh --sample                           # fast smoke check (1 shard/family per list)
 #   ./verify_andrew_coq.sh --list halters_branch_holdouts_120 # verify only 1 list
 #   ./verify_andrew_coq.sh --jobs 8 --workdir ../.busycoq_build
@@ -42,6 +42,7 @@ else
         "halters_branch_holdouts_120"
         "halt_ext_branch_holdouts_264"
         "halters_branch_gen2_partial_holdouts_221"
+        "gen3_holdouts_11276"
     )
 fi
 
@@ -101,7 +102,7 @@ for sub in "${TARGET_LISTS[@]}"; do
 
     (
         cd "$TMP_DIR"
-        for base in FAR7_Base.v RRBA7_Base.v CTL7_Decider_Base.v FAR7X_Base.v BlockSim72.v BlockBouncer72.v; do
+        for base in FAR7_Base.v RRBA7_Base.v CTL7_Base.v CTL7_Decider_Base.v FAR7X_Base.v BlockSim72.v BlockBouncer72.v; do
             [[ -f "$base" ]] && coqc $COQ_FLAGS "$base" >/dev/null
         done
         shopt -s nullglob
