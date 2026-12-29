@@ -1,0 +1,15 @@
+(* BSIM7_419.v — 3 axiom-free machine-checked BB(7) BlockSim72 proofs (shard 419) *)
+From BusyCoq Require Import Individual72 BlockSim72.
+Require Import String PArith NArith List. Import ListNotations. Open Scope string.
+
+(* BlockSim72 HALT steps=23772232291 ops=779601 p=12 *)
+Lemma bsim_419_00 : halts (TM_from_str "1RB0RF_1RC0RB_0LD1RB_1LE1RE_0LA0LG_1LC---_1LF0LB") c0.
+Proof. apply (accel_halts _ 12 (N.to_nat 200000) 779617). vm_cast_no_check (eq_refl (Some true)). Qed.
+
+(* BlockSim72 HALT steps=23770804792 ops=779601 p=12 *)
+Lemma bsim_419_01 : halts (TM_from_str "1RB1RC_1RC0RB_0LD1RB_1LF0RE_1LC---_0LA0LG_1LD0LB") c0.
+Proof. apply (accel_halts _ 12 (N.to_nat 200000) 779617). vm_cast_no_check (eq_refl (Some true)). Qed.
+
+(* BlockSim72 HALT steps=23770804849 ops=779601 p=12 *)
+Lemma bsim_419_02 : halts (TM_from_str "1RB1RC_1RC0RB_0LD1RB_1LF0RE_1LC---_0LA0LG_1LE0LB") c0.
+Proof. apply (accel_halts _ 12 (N.to_nat 200000) 779617). vm_cast_no_check (eq_refl (Some true)). Qed.

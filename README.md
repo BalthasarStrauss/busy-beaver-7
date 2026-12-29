@@ -11,6 +11,10 @@ Total: **`401,812`** formally verified Coq proofs. Lists: `bb7_coq_nonhalt.txt` 
 
 Only formal Coq `8.20.1` proofs (`0` `Admitted`) are published here (`ccz181078/busycoq` `2e097796` + PR `#126` `5f6d8296`).
 
+## Additional Lists (Isolated)
+
+- [`andrew_branch_holdouts/`](andrew_branch_holdouts/README.md) — **Andrew Ducharme's 4 branch holdout lists** (`35,914` input holdouts → `11,041` formally verified Coq `8.20.1` proofs: `9,845` halt, `1,196` non-halt, `0` `Admitted`, exact step/ops TSVs included).
+
 ## Releases & Cloning
 
 | Tag | Scope | Total Coq Proofs |
