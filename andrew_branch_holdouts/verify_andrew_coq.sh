@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Reproducible Coq 8.20.1 verification for Andrew Ducharme's 5 isolated branch holdout lists.
+# Reproducible Coq 8.20.1 verification for Andrew Ducharme's 6 isolated branch holdout lists.
 # Usage:
-#   ./verify_andrew_coq.sh                                    # verify all 5 lists in full
+#   ./verify_andrew_coq.sh                                    # verify all 6 lists in full
 #   ./verify_andrew_coq.sh --sample                           # fast smoke check (1 shard/family per list)
 #   ./verify_andrew_coq.sh --list halters_branch_holdouts_120 # verify only 1 list
 #   ./verify_andrew_coq.sh --jobs 8 --workdir ../.busycoq_build
@@ -43,6 +43,7 @@ else
         "halt_ext_branch_holdouts_264"
         "halters_branch_gen2_partial_holdouts_221"
         "gen3_holdouts_11276"
+        "gen4_holdouts_4620"
     )
 fi
 
