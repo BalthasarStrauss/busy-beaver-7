@@ -1,0 +1,62 @@
+(* SBC7_16068.v — 15 machine-checked axiom-free BB(7) SBC7 Binary-Counter Bell proofs (shard 16068) *)
+From BusyCoq Require Import SBC7_Base.
+
+(* SBC7B mir=True T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_16068_00 : ~halts (TM_from_str "1RB1LE_0RC0LF_1LD0RD_0LA0RF_0LB1LG_0LA0RF_0RF---") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB1RE_0LC0RF_1RD0LD_0RA0LF_0RB1RG_0RA0LF_0LF---")). check_mirror_id7_bec. solve_sbc7b_vm 5000%N 3%nat C A B [0] [0] [1;0] [0] [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=True T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_16068_01 : ~halts (TM_from_str "1RB1LE_0RC0LF_1LD0RD_0LA0RF_0LB1LG_0LA0RF_1LB---") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB1RE_0LC0RF_1RD0LD_0RA0LF_0RB1RG_0RA0LF_1RB---")). check_mirror_id7_bec. solve_sbc7b_vm 5000%N 3%nat C A B [0] [0] [1;0] [0] [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=True T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_16068_02 : ~halts (TM_from_str "1RB1LE_0RC0LF_1LD0RD_0LA0RF_0LB1LG_0LA0RG_1RB---") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB1RE_0LC0RF_1RD0LD_0RA0LF_0RB1RG_0RA0LG_1LB---")). check_mirror_id7_bec. solve_sbc7b_vm 5000%N 3%nat C A B [0] [0] [1;0] [0] [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=True T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_16068_03 : ~halts (TM_from_str "1RB1LE_0RC0LF_1LD0RD_0LA0RF_0LB1LG_0LA1LB_0RD---") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB1RE_0LC0RF_1RD0LD_0RA0LF_0RB1RG_0RA1RB_0LD---")). check_mirror_id7_bec. solve_sbc7b_vm 5000%N 3%nat C A B [0] [0] [1;0] [0] [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=True T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_16068_04 : ~halts (TM_from_str "1RB1LE_0RC0LF_1LD0RD_0LA0RF_0LB1LG_0LA1LB_0RF---") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB1RE_0LC0RF_1RD0LD_0RA0LF_0RB1RG_0RA1RB_0LF---")). check_mirror_id7_bec. solve_sbc7b_vm 5000%N 3%nat C A B [0] [0] [1;0] [0] [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=True T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_16068_05 : ~halts (TM_from_str "1RB1LE_0RC0LF_1LD0RD_0LA0RF_0LB1LG_0LA1LC_1RF---") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB1RE_0LC0RF_1RD0LD_0RA0LF_0RB1RG_0RA1RC_1LF---")). check_mirror_id7_bec. solve_sbc7b_vm 5000%N 3%nat C A B [0] [0] [1;0] [0] [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=True T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_16068_06 : ~halts (TM_from_str "1RB1LE_0RC0LF_1LD0RD_0LA0RF_0LB1LG_0LA1LE_0RD---") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB1RE_0LC0RF_1RD0LD_0RA0LF_0RB1RG_0RA1RE_0LD---")). check_mirror_id7_bec. solve_sbc7b_vm 5000%N 3%nat C A B [0] [0] [1;0] [0] [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=True T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_16068_07 : ~halts (TM_from_str "1RB1LE_0RC0LF_1LD0RD_0LA0RF_0LB1LG_0LA1LE_1LB---") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB1RE_0LC0RF_1RD0LD_0RA0LF_0RB1RG_0RA1RE_1RB---")). check_mirror_id7_bec. solve_sbc7b_vm 5000%N 3%nat C A B [0] [0] [1;0] [0] [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=True T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_16068_08 : ~halts (TM_from_str "1RB1LE_0RC0LF_1LD0RD_0LA0RF_0LB1LG_0LA1LG_1LB---") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB1RE_0LC0RF_1RD0LD_0RA0LF_0RB1RG_0RA1RG_1RB---")). check_mirror_id7_bec. solve_sbc7b_vm 5000%N 3%nat C A B [0] [0] [1;0] [0] [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=True T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_16068_09 : ~halts (TM_from_str "1RB1LE_0RC0LF_1LD0RD_0LA0RF_0LB1LG_0LA1RB_1LB---") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB1RE_0LC0RF_1RD0LD_0RA0LF_0RB1RG_0RA1LB_1RB---")). check_mirror_id7_bec. solve_sbc7b_vm 5000%N 3%nat C A B [0] [0] [1;0] [0] [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=True T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_16068_10 : ~halts (TM_from_str "1RB1LE_0RC0LF_1LD0RD_0LA0RF_0LB1LG_0LA1RD_0RD---") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB1RE_0LC0RF_1RD0LD_0RA0LF_0RB1RG_0RA1LD_0LD---")). check_mirror_id7_bec. solve_sbc7b_vm 5000%N 3%nat C A B [0] [0] [1;0] [0] [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=True T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_16068_11 : ~halts (TM_from_str "1RB1LE_0RC0LF_1LD0RD_0LA0RF_0LB1LG_0LA1RD_1LB---") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB1RE_0LC0RF_1RD0LD_0RA0LF_0RB1RG_0RA1LD_1RB---")). check_mirror_id7_bec. solve_sbc7b_vm 5000%N 3%nat C A B [0] [0] [1;0] [0] [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=True T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_16068_12 : ~halts (TM_from_str "1RB1LE_0RC0LF_1LD0RD_0LA0RF_0LB1LG_0LA1RF_0RD---") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB1RE_0LC0RF_1RD0LD_0RA0LF_0RB1RG_0RA1LF_0LD---")). check_mirror_id7_bec. solve_sbc7b_vm 5000%N 3%nat C A B [0] [0] [1;0] [0] [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=True T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_16068_13 : ~halts (TM_from_str "1RB1LE_0RC0LF_1LD0RD_0LA0RF_0LB1LG_0LA1RF_1LB---") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB1RE_0LC0RF_1RD0LD_0RA0LF_0RB1RG_0RA1LF_1RB---")). check_mirror_id7_bec. solve_sbc7b_vm 5000%N 3%nat C A B [0] [0] [1;0] [0] [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=True T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_16068_14 : ~halts (TM_from_str "1RB1LE_0RC0LF_1LD0RD_0LA0RF_0LB1RB_0LA0RG_1LC---") c0.
+Proof. apply (prove_bec7_mir _ (TM_from_str "1LB1RE_0LC0RF_1RD0LD_0RA0LF_0RB1LB_0RA0LG_1RC---")). check_mirror_id7_bec. solve_sbc7b_vm 5000%N 3%nat C A B [0] [0] [1;0] [0] [0;0;1;0] [1;0;1;0] [1;0;1;0] [1] [0;1;0] 15000%N. Qed.

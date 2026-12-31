@@ -1,22 +1,22 @@
 === BB(7) Formal Coq 8.20.1 Build Report ===
-Updated: 2026-12-29T17:43:11Z
+Updated: 2026-12-31T19:17:32Z
 Base files: BEC7_Base.v, CTL7_Base.v, CTL7_Decider_Base.v, FAR7X_Base.v, FAR7_Base.v, IND7_Base.v, RRBA7_Base.v, SBC7_Base.v, BlockSim72.v (ccz181078/busycoq PR #126)
 FAR7   shards: 191 (FAR7_000.v .. FAR7_195.v) | lemmas: 17614
-RRBA7  shards: 3212 | lemmas: 18945
-BSIM7  shards: 15372 | lemmas: 17149 (halt=16977, nonhalt=172)
-CTL7D  shards: 6954 | lemmas: 169460
+RRBA7  shards: 3218 | lemmas: 18959
+BSIM7  shards: 18724 | lemmas: 20502 (halt=20290, nonhalt=212)
+CTL7D  shards: 7046 | lemmas: 171499
 IND7   shards: 152 | lemmas: 3728
-BEC7   shards: 2160 | lemmas: 52353
-SBC7   shards: 8165 | lemmas: 122475
+BEC7   shards: 3211 | lemmas: 71256
+SBC7   shards: 20427 | lemmas: 306374
 Extra  shards: 5 | lemmas: 90
-Total proven lemmas (main): 401722
-Total proven lemmas (incl. Extra): 401812
-Dropped lemmas (exceeded Coq budget): 216
+Total proven lemmas (main): 609930
+Total proven lemmas (incl. Extra): 610020
+Dropped lemmas (exceeded Coq budget): 219
 Admitted count across all coq/*.v: 0
-Incremental coqc wall time added (8 workers): 2809802.6s
-Incremental coqchk -norec wall time added (8 workers): 52889.8s
+Incremental coqc wall time added (10 workers): 4450642.5s
+Incremental coqchk -norec wall time added (10 workers): 52889.8s
 coqchk -norec passed: 191 / 191
-RRBA7/BSIM7/BNC7/CTL7D/FAR7X/IND7/BEC7/SBC7 vm_cast_no_check verified by coqc: 36015 / 36015
+RRBA7/BSIM7/BNC7/CTL7D/FAR7X/IND7/BEC7/SBC7 vm_cast_no_check verified by coqc: 52778 / 52778
 coqchk -norec failed: 0
 
 === Print Assumptions FAR7_000.nonhalt_000_00 (sample) ===

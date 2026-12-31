@@ -1,0 +1,62 @@
+(* SBC7_18238.v — 15 machine-checked axiom-free BB(7) SBC7 Binary-Counter Bell proofs (shard 18238) *)
+From BusyCoq Require Import SBC7_Base.
+
+(* SBC7B mir=False T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_18238_00 : ~halts (TM_from_str "1RB0LA_1LC1RE_1LA1RD_---0RB_0LA0RF_1RG0RD_1RA1RB") c0.
+Proof. solve_sbc7b_vm 5000%N 3%nat A B F [0] [0] [1;1] [0] [0;0;1;0] [1;0;1;0] [1;1;1;1] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=False T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_18238_01 : ~halts (TM_from_str "1RB0LA_1LC1RE_1LA1RD_---0RB_0LG0RF_1RG0RD_1RE1RA") c0.
+Proof. solve_sbc7b_vm 5000%N 3%nat A B F [0] [0] [1;1] [0] [0;0;1;0] [1;0;1;0] [1;1;1;1] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=False T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_18238_02 : ~halts (TM_from_str "1RB0LA_1LC1RE_1LA1RD_---0RB_0RB0RF_1RG0RD_0RC1RA") c0.
+Proof. solve_sbc7b_vm 5000%N 3%nat A B F [0] [0] [1;1] [0] [0;0;1;0] [1;0;1;0] [1;1;1;1] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=False T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_18238_03 : ~halts (TM_from_str "1RB0LA_1LC1RE_1LA1RD_---0RB_1LC0RF_1RG0RD_0RC1RA") c0.
+Proof. solve_sbc7b_vm 5000%N 3%nat A B F [0] [0] [1;1] [0] [0;0;1;0] [1;0;1;0] [1;1;1;1] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=False T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_18238_04 : ~halts (TM_from_str "1RB0LA_1LC1RE_1LA1RD_---0RB_1RA0RF_1RG0RD_0LB0LB") c0.
+Proof. solve_sbc7b_vm 5000%N 3%nat A B F [0] [0] [1;1] [0] [0;0;1;0] [1;0;1;0] [1;1;1;1] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=False T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_18238_05 : ~halts (TM_from_str "1RB0LA_1LC1RE_1LA1RD_---0RB_1RA0RF_1RG0RD_0LB1RA") c0.
+Proof. solve_sbc7b_vm 5000%N 3%nat A B F [0] [0] [1;1] [0] [0;0;1;0] [1;0;1;0] [1;1;1;1] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=False T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_18238_06 : ~halts (TM_from_str "1RB0LA_1LC1RE_1LA1RD_---0RB_1RA0RF_1RG0RD_1RA0LB") c0.
+Proof. solve_sbc7b_vm 5000%N 3%nat A B F [0] [0] [1;1] [0] [0;0;1;0] [1;0;1;0] [1;1;1;1] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=False T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_18238_07 : ~halts (TM_from_str "1RB0LA_1LC1RE_1LA1RD_---0RB_1RB0RF_1RG0RD_1RE1RA") c0.
+Proof. solve_sbc7b_vm 5000%N 3%nat A B F [0] [0] [1;1] [0] [0;0;1;0] [1;0;1;0] [1;1;1;1] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=False T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_18238_08 : ~halts (TM_from_str "1RB0LA_1LC1RE_1LA1RD_0LA0RB_---0RF_1RG0RD_1RA1RC") c0.
+Proof. solve_sbc7b_vm 5000%N 3%nat A B F [0] [0] [1;1] [0] [0;0;1;0] [1;0;1;0] [1;1;1;1] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=False T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_18238_09 : ~halts (TM_from_str "1RB0LA_1LC1RE_1LA1RD_0LD0RB_---0RF_1RG0RD_1RA0LC") c0.
+Proof. solve_sbc7b_vm 5000%N 3%nat A B F [0] [0] [1;1] [0] [0;0;1;0] [1;0;1;0] [1;1;1;1] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=False T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_18238_10 : ~halts (TM_from_str "1RB0LA_1LC1RE_1LA1RD_0LD0RB_---0RF_1RG0RD_1RA0LD") c0.
+Proof. solve_sbc7b_vm 5000%N 3%nat A B F [0] [0] [1;1] [0] [0;0;1;0] [1;0;1;0] [1;1;1;1] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=False T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_18238_11 : ~halts (TM_from_str "1RB0LA_1LC1RE_1LA1RD_0LF0RB_---0RF_1RG0RD_1RA0LC") c0.
+Proof. solve_sbc7b_vm 5000%N 3%nat A B F [0] [0] [1;1] [0] [0;0;1;0] [1;0;1;0] [1;1;1;1] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=False T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_18238_12 : ~halts (TM_from_str "1RB0LA_1LC1RE_1LA1RD_0LF0RB_---0RF_1RG0RD_1RA0LF") c0.
+Proof. solve_sbc7b_vm 5000%N 3%nat A B F [0] [0] [1;1] [0] [0;0;1;0] [1;0;1;0] [1;1;1;1] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=False T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_18238_13 : ~halts (TM_from_str "1RB0LA_1LC1RE_1LA1RD_0LF0RB_---0RF_1RG0RD_1RA1RC") c0.
+Proof. solve_sbc7b_vm 5000%N 3%nat A B F [0] [0] [1;1] [0] [0;0;1;0] [1;0;1;0] [1;1;1;1] [1] [0;1;0] 15000%N. Qed.
+
+(* SBC7B mir=False T0=5000 bsz=3 qL=0 qR=0 d0=0010 d1=1010 d1a=1 *)
+Lemma sbc7_18238_14 : ~halts (TM_from_str "1RB0LA_1LC1RE_1LA1RD_0LF0RB_---0RF_1RG0RD_1RA1RF") c0.
+Proof. solve_sbc7b_vm 5000%N 3%nat A B F [0] [0] [1;1] [0] [0;0;1;0] [1;0;1;0] [1;1;1;1] [1] [0;1;0] 15000%N. Qed.
